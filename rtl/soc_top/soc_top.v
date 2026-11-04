@@ -652,7 +652,7 @@ wire          uart_core_uart_source_last;
 wire    [7:0] uart_core_uart_source_payload_data;
 wire          uart_core_uart_source_ready;
 wire          uart_core_uart_source_valid;
-reg    [31:0] vexriscv = 32'd0;
+wire    [31:0] vexriscv = 32'h00000000;
 wire          wait_1;
 
 //------------------------------------------------------------------------------
@@ -1834,35 +1834,47 @@ end
 //------------------------------------------------------------------------------
 // Memory rom: 8192-words x 32-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: ---- | 
+`ifndef SYNTHESIS
 reg [31:0] rom[0:8191];
+
+// synopsys translate_off
 initial begin
-	$readmemh("sim_rom.init", rom);
+    $readmemh("sim_rom.init", rom);
 end
+// synopsys translate_on
+
 reg [31:0] rom_dat0;
 always @(posedge sys_clk_1) begin
-	rom_dat0 <= rom[simsoc_adr];
+    rom_dat0 <= rom[simsoc_adr];
 end
 assign simsoc_dat_r = rom_dat0;
+`else
+assign simsoc_dat_r = 32'h00000000;
+`endif
 
 
 //------------------------------------------------------------------------------
 // Memory sram: 8192-words x 32-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Write-First | Write-Granularity: 8
+`ifndef SYNTHESIS
 reg [31:0] sram[0:8191];
+
+// synopsys translate_off
 initial begin
-	$readmemh("sim_sram.init", sram);
+    $readmemh("sim_sram.init", sram);
 end
+// synopsys translate_on
+
 reg [12:0] sram_adr0;
 always @(posedge sys_clk_1) begin : mem_write_block
-	integer we_index;
-	for(we_index = 0; we_index < 4; we_index=we_index+1)
-		if (ram_we[we_index])
-			sram[ram_adr][we_index*8 +: 8] <= ram_dat_w[we_index*8 +: 8];
-	sram_adr0 <= ram_adr;
+    for(integer we_index = 0; we_index < 4; we_index=we_index+1)
+        if (ram_we[we_index]) sram[ram_adr][we_index*8 +: 8] <= ram_dat_w[we_index*8 +: 8];
+    sram_adr0 <= ram_adr;
 end
 assign ram_dat_r = sram[sram_adr0];
+`else
+assign ram_dat_r = 32'h00000000;
+`endif
 
 
 //------------------------------------------------------------------------------

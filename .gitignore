@@ -1,3 +1,16 @@
-ise/
-build/
-sim/verilator/
+# Logs e temporários de síntese/simulação
+*.log
+*.svf
+*.mr
+*.syn
+*.pvl
+*.fsdb
+ucli.key
+csrc/
+novas_dump.log
+
+# Compilados do VCS e Design Compiler
+work/
+alib-52/
+simv
+simv.daidir/

@@ -44,7 +44,8 @@ module tb_soc_top;
         serial_source_ready = 1'b1;
 
         // tempo pra ele rodar
-        #100000000;
+        #10000000000000;
         $finish;
-    end
-endmodule
+    end // <--- ESTE É O END DO BLOCO INITIAL. O ALWAYS TEM QUE FICAR DEPOIS DELE!
+
+    endmodul // <--- FIM DO TESTBENCH

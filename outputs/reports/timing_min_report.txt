@@ -1,0 +1,347 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -max_paths 10
+Design : soc_top
+Version: W-2024.09-SP5-4
+Date   : Thu Oct 29 17:14:01 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32hvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: blur_sink_valid_dly3_reg
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: blur_pixel_valid0_reg
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            70000                 saed32hvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  blur_sink_valid_dly3_reg/CLK (DFFX1_HVT)                0.00 #     0.00 r
+  blur_sink_valid_dly3_reg/Q (DFFX1_HVT)                  0.22       0.22 f
+  blur_pixel_valid0_reg/D (DFFX2_HVT)                     0.08       0.29 f
+  data arrival time                                                  0.29
+
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.30       0.30
+  blur_pixel_valid0_reg/CLK (DFFX2_HVT)                   0.00       0.30 r
+  library hold time                                       0.05       0.35
+  data required time                                                 0.35
+  --------------------------------------------------------------------------
+  data required time                                                 0.35
+  data arrival time                                                 -0.29
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.06
+
+
+  Startpoint: blur_sum_kp_3_reg_0_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: blur_sum_kp_5_reg_0_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            70000                 saed32hvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  blur_sum_kp_3_reg_0_/CLK (DFFX1_HVT)                    0.00 #     0.00 r
+  blur_sum_kp_3_reg_0_/Q (DFFX1_HVT)                      0.22       0.22 f
+  blur_sum_kp_5_reg_0_/D (DFFX1_HVT)                      0.08       0.29 f
+  data arrival time                                                  0.29
+
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.30       0.30
+  blur_sum_kp_5_reg_0_/CLK (DFFX1_HVT)                    0.00       0.30 r
+  library hold time                                       0.05       0.35
+  data required time                                                 0.35
+  --------------------------------------------------------------------------
+  data required time                                                 0.35
+  data arrival time                                                 -0.29
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.06
+
+
+  Startpoint: sobel_sum_gx_kp_3_reg_0_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: sobel_sum_gx_kp_5_reg_0_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            70000                 saed32hvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  sobel_sum_gx_kp_3_reg_0_/CLK (DFFX1_HVT)                0.00 #     0.00 r
+  sobel_sum_gx_kp_3_reg_0_/Q (DFFX1_HVT)                  0.22       0.22 f
+  sobel_sum_gx_kp_5_reg_0_/D (DFFX1_HVT)                  0.08       0.29 f
+  data arrival time                                                  0.29
+
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.30       0.30
+  sobel_sum_gx_kp_5_reg_0_/CLK (DFFX1_HVT)                0.00       0.30 r
+  library hold time                                       0.05       0.35
+  data required time                                                 0.35
+  --------------------------------------------------------------------------
+  data required time                                                 0.35
+  data arrival time                                                 -0.29
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.06
+
+
+  Startpoint: blur_sink_valid_dly0_reg
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: blur_sink_valid_dly1_reg
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            70000                 saed32hvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  blur_sink_valid_dly0_reg/CLK (DFFX1_HVT)                0.00 #     0.00 r
+  blur_sink_valid_dly0_reg/Q (DFFX1_HVT)                  0.22       0.22 f
+  blur_sink_valid_dly1_reg/D (DFFX1_HVT)                  0.08       0.29 f
+  data arrival time                                                  0.29
+
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.30       0.30
+  blur_sink_valid_dly1_reg/CLK (DFFX1_HVT)                0.00       0.30 r
+  library hold time                                       0.05       0.35
+  data required time                                                 0.35
+  --------------------------------------------------------------------------
+  data required time                                                 0.35
+  data arrival time                                                 -0.29
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.06
+
+
+  Startpoint: blur_sink_valid_dly1_reg
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: blur_sink_valid_dly2_reg
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            70000                 saed32hvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  blur_sink_valid_dly1_reg/CLK (DFFX1_HVT)                0.00 #     0.00 r
+  blur_sink_valid_dly1_reg/Q (DFFX1_HVT)                  0.22       0.22 f
+  blur_sink_valid_dly2_reg/D (DFFX1_HVT)                  0.08       0.29 f
+  data arrival time                                                  0.29
+
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.30       0.30
+  blur_sink_valid_dly2_reg/CLK (DFFX1_HVT)                0.00       0.30 r
+  library hold time                                       0.05       0.35
+  data required time                                                 0.35
+  --------------------------------------------------------------------------
+  data required time                                                 0.35
+  data arrival time                                                 -0.29
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.06
+
+
+  Startpoint: blur_sink_valid_dly2_reg
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: blur_sink_valid_dly3_reg
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            70000                 saed32hvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  blur_sink_valid_dly2_reg/CLK (DFFX1_HVT)                0.00 #     0.00 r
+  blur_sink_valid_dly2_reg/Q (DFFX1_HVT)                  0.22       0.22 f
+  blur_sink_valid_dly3_reg/D (DFFX1_HVT)                  0.08       0.29 f
+  data arrival time                                                  0.29
+
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.30       0.30
+  blur_sink_valid_dly3_reg/CLK (DFFX1_HVT)                0.00       0.30 r
+  library hold time                                       0.05       0.35
+  data required time                                                 0.35
+  --------------------------------------------------------------------------
+  data required time                                                 0.35
+  data arrival time                                                 -0.29
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.06
+
+
+  Startpoint: sobel_sink_valid_dly0_reg
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: sobel_sink_valid_dly1_reg
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            70000                 saed32hvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  sobel_sink_valid_dly0_reg/CLK (DFFX1_HVT)               0.00 #     0.00 r
+  sobel_sink_valid_dly0_reg/Q (DFFX1_HVT)                 0.22       0.22 f
+  sobel_sink_valid_dly1_reg/D (DFFX1_HVT)                 0.08       0.29 f
+  data arrival time                                                  0.29
+
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.30       0.30
+  sobel_sink_valid_dly1_reg/CLK (DFFX1_HVT)               0.00       0.30 r
+  library hold time                                       0.05       0.35
+  data required time                                                 0.35
+  --------------------------------------------------------------------------
+  data required time                                                 0.35
+  data arrival time                                                 -0.29
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.06
+
+
+  Startpoint: sobel_sink_valid_dly1_reg
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: sobel_sink_valid_dly2_reg
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            70000                 saed32hvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  sobel_sink_valid_dly1_reg/CLK (DFFX1_HVT)               0.00 #     0.00 r
+  sobel_sink_valid_dly1_reg/Q (DFFX1_HVT)                 0.22       0.22 f
+  sobel_sink_valid_dly2_reg/D (DFFX1_HVT)                 0.08       0.29 f
+  data arrival time                                                  0.29
+
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.30       0.30
+  sobel_sink_valid_dly2_reg/CLK (DFFX1_HVT)               0.00       0.30 r
+  library hold time                                       0.05       0.35
+  data required time                                                 0.35
+  --------------------------------------------------------------------------
+  data required time                                                 0.35
+  data arrival time                                                 -0.29
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.06
+
+
+  Startpoint: sobel_sink_valid_dly2_reg
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: sobel_sink_valid_dly3_reg
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            70000                 saed32hvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  sobel_sink_valid_dly2_reg/CLK (DFFX1_HVT)               0.00 #     0.00 r
+  sobel_sink_valid_dly2_reg/Q (DFFX1_HVT)                 0.22       0.22 f
+  sobel_sink_valid_dly3_reg/D (DFFX1_HVT)                 0.08       0.29 f
+  data arrival time                                                  0.29
+
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.30       0.30
+  sobel_sink_valid_dly3_reg/CLK (DFFX1_HVT)               0.00       0.30 r
+  library hold time                                       0.05       0.35
+  data required time                                                 0.35
+  --------------------------------------------------------------------------
+  data required time                                                 0.35
+  data arrival time                                                 -0.29
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.06
+
+
+  Startpoint: sobel_sink_valid_dly3_reg
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: sobel_source_valid_reg
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            70000                 saed32hvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  sobel_sink_valid_dly3_reg/CLK (DFFX1_HVT)               0.00 #     0.00 r
+  sobel_sink_valid_dly3_reg/Q (DFFX1_HVT)                 0.22       0.22 f
+  sobel_source_valid_reg/D (DFFX1_HVT)                    0.08       0.29 f
+  data arrival time                                                  0.29
+
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.30       0.30
+  sobel_source_valid_reg/CLK (DFFX1_HVT)                  0.00       0.30 r
+  library hold time                                       0.05       0.35
+  data required time                                                 0.35
+  --------------------------------------------------------------------------
+  data required time                                                 0.35
+  data arrival time                                                 -0.29
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.06
+
+
+1

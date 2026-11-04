@@ -1,0 +1,631 @@
+ 
+****************************************
+check_design summary:
+Version:     W-2024.09-SP5-4
+Date:        Thu Oct 29 17:12:04 2026
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Inputs/Outputs                                                     56
+    Multiply driven inputs (LINT-6)                                 2
+    Unconnected ports (LINT-28)                                     2
+    Shorted outputs (LINT-31)                                      41
+    Constant outputs (LINT-52)                                     11
+
+Cells                                                             117
+    Cells do not drive (LINT-1)                                    20
+    Connected to power or ground (LINT-32)                         64
+    Nets connected to multiple pins on same cell (LINT-33)         33
+
+Nets                                                               12
+    Unloaded nets (LINT-2)                                         10
+    Multiply driven net with constant driver (LINT-54)              2
+
+Tristate                                                          320
+    A tristate bus has a non tri-state driver (LINT-34)           320
+--------------------------------------------------------------------------------
+
+Warning: In design 'soc_top', cell 'B_118' does not drive any nets. (LINT-1)
+Warning: In design 'soc_top', cell 'B_119' does not drive any nets. (LINT-1)
+Warning: In design 'soc_top', cell 'B_120' does not drive any nets. (LINT-1)
+Warning: In design 'soc_top', cell 'C21214' does not drive any nets. (LINT-1)
+Warning: In design 'soc_top', cell 'C21219' does not drive any nets. (LINT-1)
+Warning: In design 'soc_top', cell 'B_126' does not drive any nets. (LINT-1)
+Warning: In design 'soc_top', cell 'C21244' does not drive any nets. (LINT-1)
+Warning: In design 'soc_top', cell 'B_129' does not drive any nets. (LINT-1)
+Warning: In design 'soc_top', cell 'C21260' does not drive any nets. (LINT-1)
+Warning: In design 'soc_top', cell 'C21268' does not drive any nets. (LINT-1)
+Warning: In design 'soc_top', cell 'C21283' does not drive any nets. (LINT-1)
+Warning: In design 'soc_top', cell 'C21288' does not drive any nets. (LINT-1)
+Warning: In design 'soc_top', cell 'C21425' does not drive any nets. (LINT-1)
+Warning: In design 'soc_top', cell 'C21429' does not drive any nets. (LINT-1)
+Warning: In design 'soc_top', cell 'C21615' does not drive any nets. (LINT-1)
+Warning: In design 'soc_top', cell 'C21616' does not drive any nets. (LINT-1)
+Warning: In design 'VexRiscv', cell 'B_362' does not drive any nets. (LINT-1)
+Warning: In design 'VexRiscv', cell 'C17840' does not drive any nets. (LINT-1)
+Warning: In design 'VexRiscv', cell 'C17844' does not drive any nets. (LINT-1)
+Warning: In design 'VexRiscv', cell 'B_373' does not drive any nets. (LINT-1)
+Warning: In design 'soc_top', net 'dbus_bte[0]' driven by pin 'VexRiscv/dBusWishbone_BTE[0]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'dbus_bte[1]' driven by pin 'VexRiscv/dBusWishbone_BTE[1]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'ibus_bte[0]' driven by pin 'VexRiscv/iBusWishbone_BTE[0]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'ibus_bte[1]' driven by pin 'VexRiscv/iBusWishbone_BTE[1]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'dbus_cti[0]' driven by pin 'VexRiscv/dBusWishbone_CTI[0]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'dbus_cti[1]' driven by pin 'VexRiscv/dBusWishbone_CTI[1]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'dbus_cti[2]' driven by pin 'VexRiscv/dBusWishbone_CTI[2]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'ibus_cti[0]' driven by pin 'VexRiscv/iBusWishbone_CTI[0]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'ibus_cti[2]' driven by pin 'VexRiscv/iBusWishbone_CTI[2]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'ibus_cti[1]' driven by pin 'VexRiscv/iBusWishbone_CTI[1]' has no loads. (LINT-2)
+Warning: In design 'VexRiscv', input port 'clk' drives wired logic; the port direction may have been specified incorrectly. (LINT-6)
+Warning: In design 'VexRiscv', input port 'reset' drives wired logic; the port direction may have been specified incorrectly. (LINT-6)
+Warning: In design 'VexRiscv', port 'iBusWishbone_ERR' is not connected to any nets. (LINT-28)
+Warning: In design 'VexRiscv', port 'dBusWishbone_ERR' is not connected to any nets. (LINT-28)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_WE' is connected directly to output port 'dBusWishbone_BTE[0]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_WE' is connected directly to output port 'dBusWishbone_BTE[1]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_WE' is connected directly to output port 'iBusWishbone_BTE[0]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_WE' is connected directly to output port 'iBusWishbone_BTE[1]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[0]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[1]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[2]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[3]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[4]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[5]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[6]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[7]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[8]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[9]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[10]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[11]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[12]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[13]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[14]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[15]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[16]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[17]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[18]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[19]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[20]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[21]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[22]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[23]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[24]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[25]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[26]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[27]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[28]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[29]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_DAT_MOSI[31]' is connected directly to output port 'iBusWishbone_DAT_MOSI[30]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_SEL[3]' is connected directly to output port 'iBusWishbone_SEL[0]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_SEL[3]' is connected directly to output port 'iBusWishbone_SEL[1]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_SEL[3]' is connected directly to output port 'iBusWishbone_SEL[2]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_SEL[3]' is connected directly to output port 'iBusWishbone_CTI[1]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_CTI[2]' is connected directly to output port 'iBusWishbone_CTI[0]'. (LINT-31)
+Warning: In design 'VexRiscv', output port 'dBusWishbone_CYC' is connected directly to output port 'dBusWishbone_STB'. (LINT-31)
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[31]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[30]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[29]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[28]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[27]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[26]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[25]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[24]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[23]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[22]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[21]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[20]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[19]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[18]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[17]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[16]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[15]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[14]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[13]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[12]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[11]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[10]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[9]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[8]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[7]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[6]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[5]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[4]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[3]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[2]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[1]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalResetVector[0]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'timerInterrupt' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'softwareInterrupt' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[31]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[30]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[29]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[28]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[27]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[26]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[25]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[24]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[23]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[22]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[21]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[20]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[19]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[18]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[17]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[16]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[15]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[14]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[13]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[12]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[11]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[10]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[9]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[8]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[7]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[6]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[5]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[4]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[3]' is connected to logic 0. 
+Warning: In design 'soc_top', a pin on submodule 'VexRiscv' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'externalInterruptArray[2]' is connected to logic 0. 
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net '*Logic0*' is connected to pins 'externalResetVector[31]', 'externalResetVector[30]'', 'externalResetVector[29]', 'externalResetVector[28]', 'externalResetVector[27]', 'externalResetVector[26]', 'externalResetVector[25]', 'externalResetVector[24]', 'externalResetVector[23]', 'externalResetVector[22]', 'externalResetVector[21]', 'externalResetVector[20]', 'externalResetVector[19]', 'externalResetVector[18]', 'externalResetVector[17]', 'externalResetVector[16]', 'externalResetVector[15]', 'externalResetVector[14]', 'externalResetVector[13]', 'externalResetVector[12]', 'externalResetVector[11]', 'externalResetVector[10]', 'externalResetVector[9]', 'externalResetVector[8]', 'externalResetVector[7]', 'externalResetVector[6]', 'externalResetVector[5]', 'externalResetVector[4]', 'externalResetVector[3]', 'externalResetVector[2]', 'externalResetVector[1]', 'externalResetVector[0]', 'timerInterrupt', 'softwareInterrupt', 'externalInterruptArray[31]', 'externalInterruptArray[30]', 'externalInterruptArray[29]', 'externalInterruptArray[28]', 'externalInterruptArray[27]', 'externalInterruptArray[26]', 'externalInterruptArray[25]', 'externalInterruptArray[24]', 'externalInterruptArray[23]', 'externalInterruptArray[22]', 'externalInterruptArray[21]', 'externalInterruptArray[20]', 'externalInterruptArray[19]', 'externalInterruptArray[18]', 'externalInterruptArray[17]', 'externalInterruptArray[16]', 'externalInterruptArray[15]', 'externalInterruptArray[14]', 'externalInterruptArray[13]', 'externalInterruptArray[12]', 'externalInterruptArray[11]', 'externalInterruptArray[10]', 'externalInterruptArray[9]', 'externalInterruptArray[8]', 'externalInterruptArray[7]', 'externalInterruptArray[6]', 'externalInterruptArray[5]', 'externalInterruptArray[4]', 'externalInterruptArray[3]', 'externalInterruptArray[2]'.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[31]' is connected to pins 'iBusWishbone_DAT_MISO[31]', 'dBusWishbone_DAT_MISO[31]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[30]' is connected to pins 'iBusWishbone_DAT_MISO[30]', 'dBusWishbone_DAT_MISO[30]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[29]' is connected to pins 'iBusWishbone_DAT_MISO[29]', 'dBusWishbone_DAT_MISO[29]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[28]' is connected to pins 'iBusWishbone_DAT_MISO[28]', 'dBusWishbone_DAT_MISO[28]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[27]' is connected to pins 'iBusWishbone_DAT_MISO[27]', 'dBusWishbone_DAT_MISO[27]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[26]' is connected to pins 'iBusWishbone_DAT_MISO[26]', 'dBusWishbone_DAT_MISO[26]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[25]' is connected to pins 'iBusWishbone_DAT_MISO[25]', 'dBusWishbone_DAT_MISO[25]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[24]' is connected to pins 'iBusWishbone_DAT_MISO[24]', 'dBusWishbone_DAT_MISO[24]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[23]' is connected to pins 'iBusWishbone_DAT_MISO[23]', 'dBusWishbone_DAT_MISO[23]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[22]' is connected to pins 'iBusWishbone_DAT_MISO[22]', 'dBusWishbone_DAT_MISO[22]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[21]' is connected to pins 'iBusWishbone_DAT_MISO[21]', 'dBusWishbone_DAT_MISO[21]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[20]' is connected to pins 'iBusWishbone_DAT_MISO[20]', 'dBusWishbone_DAT_MISO[20]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[19]' is connected to pins 'iBusWishbone_DAT_MISO[19]', 'dBusWishbone_DAT_MISO[19]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[18]' is connected to pins 'iBusWishbone_DAT_MISO[18]', 'dBusWishbone_DAT_MISO[18]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[17]' is connected to pins 'iBusWishbone_DAT_MISO[17]', 'dBusWishbone_DAT_MISO[17]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[16]' is connected to pins 'iBusWishbone_DAT_MISO[16]', 'dBusWishbone_DAT_MISO[16]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[15]' is connected to pins 'iBusWishbone_DAT_MISO[15]', 'dBusWishbone_DAT_MISO[15]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[14]' is connected to pins 'iBusWishbone_DAT_MISO[14]', 'dBusWishbone_DAT_MISO[14]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[13]' is connected to pins 'iBusWishbone_DAT_MISO[13]', 'dBusWishbone_DAT_MISO[13]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[12]' is connected to pins 'iBusWishbone_DAT_MISO[12]', 'dBusWishbone_DAT_MISO[12]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[11]' is connected to pins 'iBusWishbone_DAT_MISO[11]', 'dBusWishbone_DAT_MISO[11]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[10]' is connected to pins 'iBusWishbone_DAT_MISO[10]', 'dBusWishbone_DAT_MISO[10]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[9]' is connected to pins 'iBusWishbone_DAT_MISO[9]', 'dBusWishbone_DAT_MISO[9]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[8]' is connected to pins 'iBusWishbone_DAT_MISO[8]', 'dBusWishbone_DAT_MISO[8]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[7]' is connected to pins 'iBusWishbone_DAT_MISO[7]', 'dBusWishbone_DAT_MISO[7]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[6]' is connected to pins 'iBusWishbone_DAT_MISO[6]', 'dBusWishbone_DAT_MISO[6]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[5]' is connected to pins 'iBusWishbone_DAT_MISO[5]', 'dBusWishbone_DAT_MISO[5]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[4]' is connected to pins 'iBusWishbone_DAT_MISO[4]', 'dBusWishbone_DAT_MISO[4]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[3]' is connected to pins 'iBusWishbone_DAT_MISO[3]', 'dBusWishbone_DAT_MISO[3]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[2]' is connected to pins 'iBusWishbone_DAT_MISO[2]', 'dBusWishbone_DAT_MISO[2]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[1]' is connected to pins 'iBusWishbone_DAT_MISO[1]', 'dBusWishbone_DAT_MISO[1]''.
+Warning: In design 'soc_top', the same net is connected to more than one pin on submodule 'VexRiscv'. (LINT-33)
+   Net 'ibus_dat_r[0]' is connected to pins 'iBusWishbone_DAT_MISO[0]', 'dBusWishbone_DAT_MISO[0]''.
+Warning: In design 'soc_top', three-state bus '_0_net_' has non three-state driver 'C21612/Z'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'dbus_bte[0]' has non three-state driver 'VexRiscv/U2/**logic_0**'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'ibus_cti[1]' has non three-state driver 'VexRiscv/U1/**logic_1**'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/N3236' has non three-state driver 'VexRiscv/C13025/Z'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[0]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[0]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[1]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[1]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[2]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[2]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[3]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[3]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[4]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[4]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[5]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[5]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[6]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[6]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[7]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[7]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[8]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[8]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[9]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[9]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[10]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[10]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[11]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[11]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[12]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[12]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[13]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[13]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[14]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[14]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[15]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[15]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[16]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[16]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[17]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[17]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[18]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[18]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[19]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[19]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[20]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[20]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[21]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[21]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[22]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[22]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[23]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[23]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[24]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[24]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[25]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[25]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[26]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[26]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[27]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[27]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[28]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[28]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[29]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[29]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[30]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[30]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload[31]' has non three-state driver 'VexRiscv/_zz_IBusCachedPlugin_iBusRsp_stages_1_output_m2sPipe_payload_reg[31]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[2]' has non three-state driver 'VexRiscv/C15455/Z_0'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[3]' has non three-state driver 'VexRiscv/C15455/Z_1'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[4]' has non three-state driver 'VexRiscv/C15455/Z_2'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[5]' has non three-state driver 'VexRiscv/C15455/Z_3'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[6]' has non three-state driver 'VexRiscv/C15455/Z_4'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[7]' has non three-state driver 'VexRiscv/C15455/Z_5'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[8]' has non three-state driver 'VexRiscv/C15455/Z_6'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[9]' has non three-state driver 'VexRiscv/C15455/Z_7'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[10]' has non three-state driver 'VexRiscv/C15455/Z_8'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[11]' has non three-state driver 'VexRiscv/C15455/Z_9'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[12]' has non three-state driver 'VexRiscv/C15455/Z_10'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[13]' has non three-state driver 'VexRiscv/C15455/Z_11'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[14]' has non three-state driver 'VexRiscv/C15455/Z_12'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[15]' has non three-state driver 'VexRiscv/C15455/Z_13'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[16]' has non three-state driver 'VexRiscv/C15455/Z_14'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[17]' has non three-state driver 'VexRiscv/C15455/Z_15'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[18]' has non three-state driver 'VexRiscv/C15455/Z_16'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[19]' has non three-state driver 'VexRiscv/C15455/Z_17'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[20]' has non three-state driver 'VexRiscv/C15455/Z_18'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[21]' has non three-state driver 'VexRiscv/C15455/Z_19'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[22]' has non three-state driver 'VexRiscv/C15455/Z_20'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[23]' has non three-state driver 'VexRiscv/C15455/Z_21'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[24]' has non three-state driver 'VexRiscv/C15455/Z_22'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[25]' has non three-state driver 'VexRiscv/C15455/Z_23'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[26]' has non three-state driver 'VexRiscv/C15455/Z_24'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[27]' has non three-state driver 'VexRiscv/C15455/Z_25'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[28]' has non three-state driver 'VexRiscv/C15455/Z_26'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[29]' has non three-state driver 'VexRiscv/C15455/Z_27'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[30]' has non three-state driver 'VexRiscv/C15455/Z_28'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_fetchPc_pc[31]' has non three-state driver 'VexRiscv/C15455/Z_29'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[0]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[0]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[1]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[1]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[2]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[2]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[3]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[3]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[4]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[4]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[5]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[5]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[6]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[6]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[7]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[7]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[8]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[8]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[9]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[9]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[10]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[10]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[11]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[11]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[12]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[12]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[13]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[13]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[14]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[14]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[15]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[15]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[16]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[16]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[17]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[17]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[18]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[18]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[19]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[19]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[20]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[20]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[21]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[21]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[22]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[22]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[23]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[23]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[24]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[24]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[25]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[25]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[26]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[26]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[27]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[27]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[28]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[28]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[29]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[29]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[30]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[30]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_MEMORY_STORE_DATA_RF[31]' has non three-state driver 'VexRiscv/memory_to_writeBack_MEMORY_STORE_DATA_RF_reg[31]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[0]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[0]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[1]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[1]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[2]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[2]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[3]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[3]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[4]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[4]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[5]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[5]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[6]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[6]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[7]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[7]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[8]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[8]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[9]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[9]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[10]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[10]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[11]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[11]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[12]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[12]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[13]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[13]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[14]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[14]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[15]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[15]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[16]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[16]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[17]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[17]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[18]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[18]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[19]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[19]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[20]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[20]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[21]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[21]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[22]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[22]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[23]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[23]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[24]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[24]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[25]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[25]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[26]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[26]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[27]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[27]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[28]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[28]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[29]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[29]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[30]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[30]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_REGFILE_WRITE_DATA[31]' has non three-state driver 'VexRiscv/memory_to_writeBack_REGFILE_WRITE_DATA_reg[31]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[0]' has non three-state driver 'VexRiscv/C15496/Z_0'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[1]' has non three-state driver 'VexRiscv/C15496/Z_1'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[2]' has non three-state driver 'VexRiscv/C15496/Z_2'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[3]' has non three-state driver 'VexRiscv/C15496/Z_3'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[4]' has non three-state driver 'VexRiscv/C15496/Z_4'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[5]' has non three-state driver 'VexRiscv/C15496/Z_5'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[6]' has non three-state driver 'VexRiscv/C15496/Z_6'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[7]' has non three-state driver 'VexRiscv/C15496/Z_7'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[8]' has non three-state driver 'VexRiscv/C15496/Z_8'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[9]' has non three-state driver 'VexRiscv/C15496/Z_9'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[10]' has non three-state driver 'VexRiscv/C15496/Z_10'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[11]' has non three-state driver 'VexRiscv/C15496/Z_11'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[12]' has non three-state driver 'VexRiscv/C15496/Z_12'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[13]' has non three-state driver 'VexRiscv/C15496/Z_13'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[14]' has non three-state driver 'VexRiscv/C15496/Z_14'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[15]' has non three-state driver 'VexRiscv/C15496/Z_15'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[16]' has non three-state driver 'VexRiscv/C15496/Z_16'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[17]' has non three-state driver 'VexRiscv/C15496/Z_17'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[18]' has non three-state driver 'VexRiscv/C15496/Z_18'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[19]' has non three-state driver 'VexRiscv/C15496/Z_19'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[20]' has non three-state driver 'VexRiscv/C15496/Z_20'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[21]' has non three-state driver 'VexRiscv/C15496/Z_21'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[22]' has non three-state driver 'VexRiscv/C15496/Z_22'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[23]' has non three-state driver 'VexRiscv/C15496/Z_23'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[24]' has non three-state driver 'VexRiscv/C15496/Z_24'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[25]' has non three-state driver 'VexRiscv/C15496/Z_25'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[26]' has non three-state driver 'VexRiscv/C15496/Z_26'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[27]' has non three-state driver 'VexRiscv/C15496/Z_27'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[28]' has non three-state driver 'VexRiscv/C15496/Z_28'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[29]' has non three-state driver 'VexRiscv/C15496/Z_29'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[30]' has non three-state driver 'VexRiscv/C15496/Z_30'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_SRC_ADD_SUB[31]' has non three-state driver 'VexRiscv/C15496/Z_31'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[0]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[0]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[1]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[1]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[2]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[2]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[3]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[3]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[4]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[4]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[5]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[5]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[6]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[6]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[7]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[7]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[8]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[8]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[9]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[9]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[10]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[10]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[11]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[11]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[12]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[12]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[13]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[13]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[14]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[14]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[15]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[15]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[16]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[16]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[17]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[17]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[18]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[18]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[19]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[19]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[20]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[20]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[21]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[21]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[22]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[22]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[23]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[23]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[24]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[24]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[25]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[25]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[26]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[26]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[27]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[27]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[28]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[28]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[29]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[29]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[30]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[30]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_REGFILE_WRITE_DATA[31]' has non three-state driver 'VexRiscv/execute_to_memory_REGFILE_WRITE_DATA_reg[31]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[0]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[0]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[1]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[1]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[2]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[2]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[3]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[3]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[4]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[4]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[5]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[5]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[6]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[6]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[7]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[7]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[8]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[8]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[9]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[9]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[10]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[10]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[11]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[11]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[12]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[12]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[13]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[13]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[14]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[14]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[15]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[15]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[16]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[16]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[17]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[17]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[18]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[18]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[19]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[19]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[20]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[20]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[21]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[21]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[22]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[22]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[23]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[23]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[24]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[24]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[25]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[25]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[26]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[26]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[27]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[27]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[28]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[28]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[29]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[29]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[30]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[30]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_payload_data[31]' has non three-state driver 'VexRiscv/dBusWishbone_DAT_MISO_regNext_reg[31]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dBus_rsp_valid' has non three-state driver 'VexRiscv/_zz_dBus_rsp_valid_reg/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/toplevel_dataCache_1_io_mem_cmd_rValidN' has non three-state driver 'VexRiscv/toplevel_dataCache_1_io_mem_cmd_rValidN_reg/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dataCache_1_io_cpu_flush_valid' has non three-state driver 'VexRiscv/C16703/Z'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_arbitration_isFiring' has non three-state driver 'VexRiscv/C17389/Z'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/writeBack_arbitration_isStuck' has non three-state driver 'VexRiscv/C17388/Z'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dataCache_1_io_cpu_writeBack_isValid' has non three-state driver 'VexRiscv/C15477/Z_0'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dataCache_1_io_cpu_memory_mmuRsp_isIoAccess' has non three-state driver 'VexRiscv/C15476/Z_0'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/memory_arbitration_isStuck' has non three-state driver 'VexRiscv/C17387/Z'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dataCache_1_io_cpu_memory_isValid' has non three-state driver 'VexRiscv/C16708/Z'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_MEMORY_FORCE_CONSTISTENCY' has non three-state driver 'VexRiscv/decode_to_execute_MEMORY_FORCE_CONSTISTENCY_reg/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/execute_MEMORY_WR' has non three-state driver 'VexRiscv/decode_to_execute_MEMORY_WR_reg/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/dataCache_1_io_cpu_execute_isValid' has non three-state driver 'VexRiscv/C16696/Z'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[0]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[0]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[1]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[1]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[2]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[2]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[3]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[3]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[4]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[4]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[5]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[5]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[6]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[6]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[7]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[7]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[8]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[8]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[9]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[9]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[10]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[10]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[11]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[11]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[12]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[12]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[13]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[13]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[14]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[14]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[15]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[15]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[16]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[16]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[17]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[17]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[18]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[18]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[19]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[19]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[20]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[20]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[21]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[21]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[22]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[22]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[23]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[23]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[24]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[24]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[25]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[25]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[26]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[26]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[27]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[27]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[28]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[28]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[29]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[29]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[30]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[30]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_payload_data[31]' has non three-state driver 'VexRiscv/iBusWishbone_DAT_MISO_regNext_reg[31]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_rsp_valid' has non three-state driver 'VexRiscv/_zz_iBus_rsp_valid_reg/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/iBus_cmd_ready' has non three-state driver 'VexRiscv/C17704/Z'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_cache_io_cpu_fill_valid' has non three-state driver 'VexRiscv/C15462/Z_0'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_cache_io_cpu_decode_isStuck' has non three-state driver 'VexRiscv/I_317/Z'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_cache_io_cpu_decode_isValid' has non three-state driver 'VexRiscv/C16638/Z'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[0]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[0]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[1]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[1]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[2]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[2]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[3]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[3]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[4]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[4]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[5]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[5]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[6]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[6]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[7]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[7]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[8]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[8]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[9]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[9]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[10]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[10]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[11]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[11]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[12]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[12]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[13]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[13]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[14]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[14]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[15]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[15]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[16]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[16]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[17]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[17]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[18]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[18]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[19]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[19]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[20]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[20]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[21]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[21]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[22]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[22]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[23]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[23]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[24]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[24]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[25]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[25]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[26]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[26]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[27]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[27]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[28]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[28]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[29]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[29]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[30]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[30]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_iBusRsp_stages_1_input_payload[31]' has non three-state driver 'VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[31]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_cache_io_cpu_fetch_isStuck' has non three-state driver 'VexRiscv/I_315/Z'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_cache_io_cpu_fetch_isValid' has non three-state driver 'VexRiscv/C16635/Z'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_cache_io_cpu_prefetch_isValid' has non three-state driver 'VexRiscv/C16633/Z'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/IBusCachedPlugin_cache_io_flush' has non three-state driver 'VexRiscv/C16672/Z'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/_zz__zz_execute_BranchPlugin_missAlignedTarget_2[11]' has non three-state driver 'VexRiscv/decode_to_execute_INSTRUCTION_reg[12]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/_zz__zz_execute_BranchPlugin_missAlignedTarget_2[12]' has non three-state driver 'VexRiscv/decode_to_execute_INSTRUCTION_reg[13]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/_zz_io_cpu_flush_payload_lineId[0]' has non three-state driver 'VexRiscv/decode_to_execute_RS1_reg[5]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/_zz_io_cpu_flush_payload_lineId[1]' has non three-state driver 'VexRiscv/decode_to_execute_RS1_reg[6]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/_zz_io_cpu_flush_payload_lineId[2]' has non three-state driver 'VexRiscv/decode_to_execute_RS1_reg[7]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/_zz_io_cpu_flush_payload_lineId[3]' has non three-state driver 'VexRiscv/decode_to_execute_RS1_reg[8]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/_zz_io_cpu_flush_payload_lineId[4]' has non three-state driver 'VexRiscv/decode_to_execute_RS1_reg[9]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/_zz_io_cpu_flush_payload_lineId[5]' has non three-state driver 'VexRiscv/decode_to_execute_RS1_reg[10]/Q'. (LINT-34)
+Warning: In design 'soc_top', three-state bus 'VexRiscv/_zz_io_cpu_flush_payload_lineId[6]' has non three-state driver 'VexRiscv/decode_to_execute_RS1_reg[11]/Q'. (LINT-34)
+Warning: In design 'soc_top', output port 'sim_trace' is connected directly to 'logic 1'. (LINT-52)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_WE' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_SEL[3]' is connected directly to 'logic 1'. (LINT-52)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_SEL[2]' is connected directly to 'logic 1'. (LINT-52)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_SEL[1]' is connected directly to 'logic 1'. (LINT-52)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_SEL[0]' is connected directly to 'logic 1'. (LINT-52)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_CTI[1]' is connected directly to 'logic 1'. (LINT-52)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_BTE[1]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'VexRiscv', output port 'iBusWishbone_BTE[0]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'VexRiscv', output port 'dBusWishbone_BTE[1]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'VexRiscv', output port 'dBusWishbone_BTE[0]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'soc_top', multiply-driven net 'dbus_bte[0]' is driven by constant 0. (LINT-54)
+Warning: In design 'soc_top', multiply-driven net 'ibus_cti[1]' is driven by constant 1. (LINT-54)
+1
