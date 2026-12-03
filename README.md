@@ -1,41 +1,16 @@
--------------------------------------------------------------------------------
-1) Compilar o firmware (dentro da pasta scr)
--------------------------------------------------------------------------------
+# Arquitetura de Boot JTAG e Simulação Pós-Síntese (GLS)
 
-~$ riscv64-unknown-elf-gcc -O3 -march=rv32im -mabi=ilp32 \
-    -ffreestanding -nostartfiles -nodefaultlibs \
-    -T linker.ld start.S sobel.c -o firmware.elf
-    
-~$ riscv64-unknown-elf-objcopy -O binary firmware.elf firmware.bin
+## 1. O que foi adicionado/alterado
+- **`boot_sram_jtag_wrapper.v` (`rom_32k_blackbox`)**: Substitui a ROM comportamental (`reg [31:0] rom [0:8191]`) na síntese por um banco de **16 macros `SRAM1RW512x32` (SAED 32nm)** acoplado a uma interface **JTAG TAP (IEEE 1149.1)**.
+- **`soc_top.v`**: Exposição dos pinos externos de carga (`jtag_tck`, `jtag_tms`, `jtag_tdi`, `jtag_tdo` e `boot_load_mode`) e conexão ao barramento Wishbone da ROM (`simsoc_adr` / `simsoc_dat_r`).
+- **Ambiente GLS (`run_gls/`)**: Testbench pós-síntese (`tb_soc_top_gls`) com driver JTAG que lê `sim_rom.init` (416 palavras), injeta serialmente via `TDI`/`TCK`, anota delays temporais (`soc_top_mapped.sdf`) e habilita a extração de atividade (`SAIF`).
 
+## 2. Como a CPU é travada durante a carga?
+A sincronização entre a gravação das SRAMs e o início da execução do VexRiscv ocorre em dois níveis:
+1. **Isolamento de barramento (`boot_load_mode = 1`)**: Enquanto o JTAG está carregando o firmware, o sinal `boot_load_mode` assume o controle dos pinos das 16 `SRAM1RW512x32` (multiplexando endereço `A`, dado `I`, `CSB` e habilitando escrita `WEB = 0` sincronizada com `sys_clk`), isolando a memória do barramento Wishbone da CPU.
+2. **Controle de Reset / Liberação**: O testbench mantém o sistema em estado de reset/espera (`boot_load_mode = 1`) durante toda a transmissão JTAG. Somente após a última palavra ser gravada é que `boot_load_mode` volta para `0` (travando `WEB = 1` em modo somente leitura) e o reset da CPU é liberado para o VexRiscv buscar a primeira instrução no endereço `0x00000000`.
 
--------------------------------------------------------------------------------
-2) Executar a simulação carregando o Firmware com capacidade de processamento
--------------------------------------------------------------------------------
-
-a) Para imagens de 512x512 pixels (512 kiB de memória):
-
-~$ python3 soc_riscv_litex_acc_sim.py --cpu-type=vexriscv \
-    --integrated-rom-init=firmware_512x512.bin \
-    --integrated-rom-size=0x80000 \
-    --integrated-sram-size=0x80000 \
-    | tee log_sim.txt
-
-b) Para imagens de 32x32 pixels (32 kiB de memória):
-
-~$ python3 soc_riscv_litex_acc_sim.py --cpu-type=vexriscv \
-    --integrated-rom-init=firmware_32x32.bin \
-    --integrated-rom-size=0x8000 \
-    --integrated-sram-size=0x8000 \
-    | tee log_sim.txt
-
-
--------------------------------------------------------------------------------
-3) Executar a simulação carregando o Firmware e gerando o arquivo VCD
--------------------------------------------------------------------------------
-~$ ./soc_riscv_litex_acc_sim.py --cpu-type=vexriscv \
-    --integrated-rom-init=firmware.bin \
-    --integrated-rom-size=0x8000 \
-    --integrated-sram-size=0x40000 \
-    --trace 
-
+## 3. Status atual
+- [x] Carga JTAG das 416 palavras validada no VCS com macros `SRAM1RW512x32`.
+- [x] Anotação SDF sem erros na netlist mapeada.
+- [ ] Ajuste final de restrições no Design Compiler para preservar a conexão de `dout` da `u_boot_rom` ao barramento Wishbone antes do *merge* na `main`.
