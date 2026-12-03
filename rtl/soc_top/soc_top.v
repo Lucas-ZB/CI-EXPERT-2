@@ -50,7 +50,12 @@ module soc_top (
     input  wire          serial_source_ready,
     output wire          serial_source_valid,
     output wire          sim_trace,
-    input  wire          sys_clk
+    input  wire          sys_clk,
+    input  wire          jtag_tck,
+    input  wire          jtag_tms,
+    input  wire          jtag_tdi,
+    output wire          jtag_tdo,
+    input  wire          boot_load_mode
 );
 
 
@@ -1849,7 +1854,16 @@ always @(posedge sys_clk_1) begin
 end
 assign simsoc_dat_r = rom_dat0;
 `else
-assign simsoc_dat_r = 32'h00000000;
+rom_32k_blackbox u_boot_rom (
+    .clk            (sys_clk_1),
+    .addr           (simsoc_adr),
+    .dout           (simsoc_dat_r),
+    .jtag_tck       (jtag_tck),
+    .jtag_tms       (jtag_tms),
+    .jtag_tdi       (jtag_tdi),
+    .jtag_tdo       (jtag_tdo),
+    .boot_load_mode (boot_load_mode)
+);
 `endif
 
 
@@ -1873,7 +1887,13 @@ always @(posedge sys_clk_1) begin : mem_write_block
 end
 assign ram_dat_r = sram[sram_adr0];
 `else
-assign ram_dat_r = 32'h00000000;
+sram_32k_blackbox u_main_sram (
+    .clk  (sys_clk_1),
+    .addr (ram_adr),
+    .din  (ram_dat_w),
+    .dout (ram_dat_r),
+    .we   (ram_we)
+);
 `endif
 
 
@@ -2018,7 +2038,7 @@ VexRiscv VexRiscv(
 	.iBusWishbone_ACK       (ibus_ack),
 	.iBusWishbone_DAT_MISO  (ibus_dat_r),
 	.iBusWishbone_ERR       (ibus_err),
-	.reset                  ((sys_rst | reset)),
+	.reset                  ((sys_rst | reset | boot_load_mode)),
 	.softwareInterrupt      (1'd0),
 	.timerInterrupt         (1'd0),
 

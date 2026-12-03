@@ -3,47 +3,44 @@
 Report : area
 Design : soc_top
 Version: W-2024.09-SP5-4
-Date   : Thu Oct 29 17:14:00 2026
+Date   : Fri Nov 27 21:26:25 2026
 ****************************************
 
-Information: Updating design information... (UID-85)
-Warning: Design 'soc_top' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
 Library(s) Used:
 
     saed32hvt_tt1p05v25c (File: /tools/pdk/synopsys/saed32/SAED32_EDK/lib/stdcell_hvt/db_nldm/saed32hvt_tt1p05v25c.db)
-    saed32rvt_tt1p05v25c (File: /tools/pdk/synopsys/saed32/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db)
+    saed32sram_tt1p05v25c (File: /tools/pdk/synopsys/saed32/SAED32_EDK/lib/sram/db_nldm/saed32sram_tt1p05v25c.db)
 
-Number of ports:                          306
-Number of nets:                         19952
-Number of cells:                        18454
-Number of combinational cells:          13884
-Number of sequential cells:              4563
-Number of macros/black boxes:               0
-Number of buf/inv:                       1454
-Number of references:                      44
+Number of ports:                          160
+Number of nets:                           433
+Number of cells:                          408
+Number of combinational cells:            205
+Number of sequential cells:               104
+Number of macros/black boxes:              32
+Number of buf/inv:                         52
+Number of references:                      13
 
-Combinational area:              34869.573461
-Buf/Inv area:                     1991.726547
-Noncombinational area:           30154.694874
-Macro/Black Box area:                0.000000
-Net Interconnect area:           30391.093480
+Combinational area:                436.873540
+Buf/Inv area:                       68.618881
+Noncombinational area:             687.205399
+Macro/Black Box area:          1621365.875000
+Net Interconnect area:            2649.342981
 
-Total cell area:                 65024.268335
-Total area:                      95415.361815
-
-Information: This design contains black box (unknown) components. (RPT-8)
+Total cell area:               1622489.953939
+Total area:                    1625139.296920
 
 Hierarchical area distribution
 ------------------------------
 
-                                  Global cell area            Local cell area
-                                  -------------------  ------------------------------ 
-Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-   Black-
-                                  Total       Total    national    national    boxes   Design
---------------------------------  ----------  -------  ----------  ----------  ------  ---------
-soc_top                           65024.2683    100.0  10109.8484  14184.2854  0.0000  soc_top
-VexRiscv                          40730.1346     62.6  24759.7251  15970.4095  0.0000  VexRiscv
---------------------------------  ----------  -------  ----------  ----------  ------  ---------
-Total                                                  34869.5735  30154.6949  0.0000
+                                  Global cell area                Local cell area
+                                  ---------------------  --------------------------------- 
+Hierarchical cell                 Absolute      Percent  Combi-    Noncombi-  Black-
+                                  Total         Total    national  national   boxes         Design
+--------------------------------  ------------  -------  --------  ---------  ------------  -----------------
+soc_top                           1622489.9539    100.0   36.8509    33.0387        0.0000  soc_top
+u_boot_rom                         811737.1268     50.0  400.0227   654.1667   810682.9375  rom_32k_blackbox
+u_main_sram                        810682.9375     50.0    0.0000     0.0000   810682.9375  sram_32k_blackbox
+--------------------------------  ------------  -------  --------  ---------  ------------  -----------------
+Total                                                    436.8735   687.2054  1621365.8750
 
 1

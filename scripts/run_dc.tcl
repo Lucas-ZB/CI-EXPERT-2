@@ -1,60 +1,63 @@
 # ==============================================================================
-# scripts/run_dc.tcl - Script de Síntese Lógica Synopsys Design Compiler NXT
+# scripts/run_dc.tcl - Síntese Lógica Hierárquica (Synopsys Design Compiler NXT)
 # ==============================================================================
 
-# 1. Carregar configurações de PDK e bibliotecas
 source setup.tcl
-
 set TOP_MODULE "soc_top"
 
-# 2. Análise dos arquivos RTL no caminho relativo a partir de 'scripts'
+# Substitui ../rtl/soc_top.v (blackboxes vazias) pelos wrappers reais de SRAM + JTAG
 analyze -format verilog -define SYNTHESIS [list \
     ../rtl/soc_top/soc_top.v \
-    ../rtl/soc_top.v \
+    ../rtl/sram_32k_banked.v \
+    ../rtl/boot_sram_jtag_wrapper.v \
     ../rtl/vexriscv/VexRiscv.v \
-    ../rtl/vexriscv/cache_stubs.v]
+    ../rtl/vexriscv/InstructionCache.v \
+    ../rtl/vexriscv/DataCache.v]
 
-# 3. Elaboração do módulo topo e vinculo de bibliotecas
 elaborate $TOP_MODULE
 current_design $TOP_MODULE
 link
 
-# 4. Verificação Formal do RTL (LINT)
+# Evita que o DC tente otimizar ou reescrever o interior das macros físicas SRAM
+set_dont_touch [get_cells -hierarchical -filter "ref_name =~ SRAM1RW*"]
+
 check_design > ../outputs/reports/check_design.txt
 
-# 5. Leitura das Restrições SDC
 if {[file exists "constraints.sdc"]} {
-    read_sdc constraints.sdc
+    source constraints.sdc
 }
 
-# 6. Aplicação de Regras Especiais de Clock e Hold Timing
 if {[get_clocks -quiet sys_clk] != ""} {
-    # Define a rede de clock como ideal (evita bufferização prematura e zera Max Transition no clock)
-    set_ideal_network [get_ports sys_clk]
-    set_dont_touch_network [get_clocks sys_clk]
-    
-    # Instruição para o DC otimizar e corrigir caminhos de Hold
     set_fix_hold [get_clocks sys_clk]
 }
 
-# 7. Compilação e Mapeamento para SAED 32nm
-compile_ultra -no_autoungroup
+group_path -name reg2reg -from [all_registers -clock_pins] -to [all_registers -data_pins] -weight 5.0
+group_path -name in2reg  -from [all_inputs]
+group_path -name reg2out -to [all_outputs]
 
-# Passe incremental para garantir eliminação de violações remanescentes de regras de design
-compile_ultra -incremental -only_design_rules
+# Preserva apenas as fronteiras principais para os relatórios hierárquicos
+set_ungroup [get_cells {VexRiscv u_boot_rom u_main_sram}] false
 
-# 8. Exportação da Netlist Final
+compile_ultra
+compile_ultra -incremental -timing_high_effort_script
+
 change_names -rules verilog -hierarchy
 write -format verilog -hierarchy -output ../outputs/netlist/soc_top_mapped.v
+write -format ddc     -hierarchy -output ../outputs/netlist/soc_top_mapped.ddc
+write_sdc ../outputs/netlist/soc_top_mapped.sdc
 
-# 9. Relatórios Finais de PPA
+if {[file exists "../inputs/saif/soc_top.saif"] && [file size "../inputs/saif/soc_top.saif"] > 0} {
+    read_saif -auto_map_names -input ../inputs/saif/soc_top.saif -instance tb_soc_top/uut -verbose
+    report_saif -hier > ../outputs/reports/saif_annotation.txt
+}
+
 report_area -hierarchy > ../outputs/reports/area_report.txt
 report_timing -max_paths 10 -delay_type max > ../outputs/reports/timing_max_report.txt
 report_timing -max_paths 10 -delay_type min > ../outputs/reports/timing_min_report.txt
-report_power -hierarchy > ../outputs/reports/power_report.txt
+report_power -hierarchy -analysis_effort high > ../outputs/reports/power_report.txt
 report_qor > ../outputs/reports/qor_report.txt
 
 puts "=========================================="
-puts "  SÍNTESE CONCLUÍDA COM SUCESSO!         "
+puts " SÍNTESE CONCLUÍDA COM SUCESSO! "
 puts "=========================================="
 exit

@@ -48,4 +48,4 @@ module tb_soc_top;
         $finish;
     end // <--- ESTE É O END DO BLOCO INITIAL. O ALWAYS TEM QUE FICAR DEPOIS DELE!
 
-    endmodul // <--- FIM DO TESTBENCH
+    endmodule // <--- FIM DO TESTBENCH
