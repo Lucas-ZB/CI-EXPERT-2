@@ -6,11 +6,50 @@ Report : timing
         -max_paths 10
 Design : soc_top
 Version: W-2024.09-SP5-4
-Date   : Fri Nov 27 21:26:25 2026
+Date   : Sat Dec  5 21:06:45 2026
 ****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
 
 Operating Conditions: tt1p05v25c   Library: saed32hvt_tt1p05v25c
 Wire Load Model Mode: enclosed
+
+  Startpoint: VexRiscv/dataCache_1/loader_valid_reg
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: VexRiscv/dataCache_1/loader_valid_regNext_reg
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: reg2reg
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+  VexRiscv           1000000               saed32hvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  VexRiscv/dataCache_1/loader_valid_reg/CLK (DFFX1_LVT)
+                                                          0.00 #     0.00 r
+  VexRiscv/dataCache_1/loader_valid_reg/Q (DFFX1_LVT)     0.07       0.07 f
+  VexRiscv/dataCache_1/loader_valid_regNext_reg/D (DFFX1_HVT)
+                                                          0.15       0.22 f
+  data arrival time                                                  0.22
+
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.05       0.05
+  VexRiscv/dataCache_1/loader_valid_regNext_reg/CLK (DFFX1_HVT)
+                                                          0.00       0.05 r
+  library hold time                                       0.05       0.10
+  data required time                                                 0.10
+  --------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.22
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.12
+
 
   Startpoint: u_boot_rom/wr_sync_reg_0_
               (rising edge-triggered flip-flop clocked by sys_clk)
@@ -21,14 +60,14 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
   rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
-  u_boot_rom/wr_sync_reg_0_/CLK (DFFX1_HVT)               0.00       0.00 r
+  u_boot_rom/wr_sync_reg_0_/CLK (DFFX1_HVT)               0.00 #     0.00 r
   u_boot_rom/wr_sync_reg_0_/Q (DFFX1_HVT)                 0.22       0.22 f
   u_boot_rom/wr_sync_reg_1_/D (DFFX1_HVT)                 0.11       0.33 f
   data arrival time                                                  0.33
@@ -46,31 +85,186 @@ Wire Load Model Mode: enclosed
   slack (MET)                                                        0.23
 
 
-  Startpoint: u_boot_rom/wr_sync_reg_1_
+  Startpoint: VexRiscv/dataCache_1/u_zz_ways_0_datasymbol_read_1_reg_5_
               (rising edge-triggered flip-flop clocked by sys_clk)
-  Endpoint: u_boot_rom/wr_sync_reg_2_
+  Endpoint: VexRiscv/dataCache_1/stageB_dataReadRsp_0_reg_13_
             (rising edge-triggered flip-flop clocked by sys_clk)
   Path Group: reg2reg
   Path Type: min
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
+  DataCache          540000                saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
-  u_boot_rom/wr_sync_reg_1_/CLK (DFFX1_HVT)               0.00       0.00 r
-  u_boot_rom/wr_sync_reg_1_/Q (DFFX1_HVT)                 0.22       0.22 f
-  u_boot_rom/wr_sync_reg_2_/D (DFFX1_HVT)                 0.13       0.35 f
+  VexRiscv/dataCache_1/u_zz_ways_0_datasymbol_read_1_reg_5_/CLK (DFFX1_RVT)
+                                                          0.00 #     0.00 r
+  VexRiscv/dataCache_1/u_zz_ways_0_datasymbol_read_1_reg_5_/Q (DFFX1_RVT)
+                                                          0.10       0.10 f
+  VexRiscv/dataCache_1/U46082/Y (AO22X1_HVT)              0.14       0.24 f
+  VexRiscv/dataCache_1/stageB_dataReadRsp_0_reg_13_/D (DFFX1_HVT)
+                                                          0.10       0.34 f
+  data arrival time                                                  0.34
+
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.05       0.05
+  VexRiscv/dataCache_1/stageB_dataReadRsp_0_reg_13_/CLK (DFFX1_HVT)
+                                                          0.00       0.05 r
+  library hold time                                       0.05       0.10
+  data required time                                                 0.10
+  --------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.34
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.24
+
+
+  Startpoint: VexRiscv/dataCache_1/u_zz_ways_0_datasymbol_read_reg_7_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: VexRiscv/dataCache_1/stageB_dataReadRsp_0_reg_7_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: reg2reg
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+  DataCache          540000                saed32hvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  VexRiscv/dataCache_1/u_zz_ways_0_datasymbol_read_reg_7_/CLK (DFFX1_RVT)
+                                                          0.00 #     0.00 r
+  VexRiscv/dataCache_1/u_zz_ways_0_datasymbol_read_reg_7_/Q (DFFX1_RVT)
+                                                          0.10       0.10 f
+  VexRiscv/dataCache_1/U46078/Y (AO22X1_HVT)              0.14       0.24 f
+  VexRiscv/dataCache_1/stageB_dataReadRsp_0_reg_7_/D (DFFX1_HVT)
+                                                          0.10       0.34 f
+  data arrival time                                                  0.34
+
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.05       0.05
+  VexRiscv/dataCache_1/stageB_dataReadRsp_0_reg_7_/CLK (DFFX1_HVT)
+                                                          0.00       0.05 r
+  library hold time                                       0.05       0.10
+  data required time                                                 0.10
+  --------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.34
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.24
+
+
+  Startpoint: VexRiscv/dataCache_1/u_zz_ways_0_datasymbol_read_reg_4_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: VexRiscv/dataCache_1/stageB_dataReadRsp_0_reg_4_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: reg2reg
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+  DataCache          540000                saed32hvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  VexRiscv/dataCache_1/u_zz_ways_0_datasymbol_read_reg_4_/CLK (DFFX1_RVT)
+                                                          0.00 #     0.00 r
+  VexRiscv/dataCache_1/u_zz_ways_0_datasymbol_read_reg_4_/Q (DFFX1_RVT)
+                                                          0.10       0.10 f
+  VexRiscv/dataCache_1/U46073/Y (AO22X1_HVT)              0.14       0.24 f
+  VexRiscv/dataCache_1/stageB_dataReadRsp_0_reg_4_/D (DFFX1_HVT)
+                                                          0.10       0.34 f
+  data arrival time                                                  0.34
+
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.05       0.05
+  VexRiscv/dataCache_1/stageB_dataReadRsp_0_reg_4_/CLK (DFFX1_HVT)
+                                                          0.00       0.05 r
+  library hold time                                       0.05       0.10
+  data required time                                                 0.10
+  --------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.34
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.24
+
+
+  Startpoint: VexRiscv/dataCache_1/u_zz_ways_0_datasymbol_read_reg_3_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: VexRiscv/dataCache_1/stageB_dataReadRsp_0_reg_3_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: reg2reg
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+  DataCache          540000                saed32hvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  VexRiscv/dataCache_1/u_zz_ways_0_datasymbol_read_reg_3_/CLK (DFFX1_RVT)
+                                                          0.00 #     0.00 r
+  VexRiscv/dataCache_1/u_zz_ways_0_datasymbol_read_reg_3_/Q (DFFX1_RVT)
+                                                          0.10       0.10 f
+  VexRiscv/dataCache_1/U46069/Y (AO22X1_HVT)              0.14       0.24 f
+  VexRiscv/dataCache_1/stageB_dataReadRsp_0_reg_3_/D (DFFX1_HVT)
+                                                          0.10       0.34 f
+  data arrival time                                                  0.34
+
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.05       0.05
+  VexRiscv/dataCache_1/stageB_dataReadRsp_0_reg_3_/CLK (DFFX1_HVT)
+                                                          0.00       0.05 r
+  library hold time                                       0.05       0.10
+  data required time                                                 0.10
+  --------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.34
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.24
+
+
+  Startpoint: blur_sink_valid_dly0_reg
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: blur_sink_valid_dly1_reg
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: reg2reg
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  blur_sink_valid_dly0_reg/CLK (DFFX1_HVT)                0.00 #     0.00 r
+  blur_sink_valid_dly0_reg/Q (DFFX1_HVT)                  0.22       0.22 f
+  blur_sink_valid_dly1_reg/D (DFFX1_HVT)                  0.13       0.35 f
   data arrival time                                                  0.35
 
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
   clock uncertainty                                       0.05       0.05
-  u_boot_rom/wr_sync_reg_2_/CLK (DFFX1_HVT)               0.00       0.05 r
+  blur_sink_valid_dly1_reg/CLK (DFFX1_HVT)                0.00       0.05 r
   library hold time                                       0.05       0.10
   data required time                                                 0.10
   --------------------------------------------------------------------------
@@ -80,284 +274,103 @@ Wire Load Model Mode: enclosed
   slack (MET)                                                        0.25
 
 
-  Startpoint: u_boot_rom/jtag_wr_toggle_reg
-              (rising edge-triggered flip-flop clocked by jtag_tck)
-  Endpoint: u_boot_rom/jtag_wr_toggle_reg
-            (rising edge-triggered flip-flop clocked by jtag_tck)
+  Startpoint: blur_sink_valid_dly1_reg
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: blur_sink_valid_dly2_reg
+            (rising edge-triggered flip-flop clocked by sys_clk)
   Path Group: reg2reg
   Path Type: min
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
+  clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
-  u_boot_rom/jtag_wr_toggle_reg/CLK (DFFX1_HVT)           0.00       0.00 r
-  u_boot_rom/jtag_wr_toggle_reg/QN (DFFX1_HVT)            0.10       0.10 f
-  u_boot_rom/U190/Y (OA222X1_HVT)                         0.17       0.27 f
-  u_boot_rom/jtag_wr_toggle_reg/D (DFFX1_HVT)             0.11       0.38 f
-  data arrival time                                                  0.38
+  blur_sink_valid_dly1_reg/CLK (DFFX1_HVT)                0.00 #     0.00 r
+  blur_sink_valid_dly1_reg/Q (DFFX1_HVT)                  0.22       0.22 f
+  blur_sink_valid_dly2_reg/D (DFFX1_HVT)                  0.13       0.35 f
+  data arrival time                                                  0.35
 
-  clock jtag_tck (rise edge)                              0.00       0.00
+  clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
-  clock uncertainty                                       0.10       0.10
-  u_boot_rom/jtag_wr_toggle_reg/CLK (DFFX1_HVT)           0.00       0.10 r
-  library hold time                                       0.00       0.10
+  clock uncertainty                                       0.05       0.05
+  blur_sink_valid_dly2_reg/CLK (DFFX1_HVT)                0.00       0.05 r
+  library hold time                                       0.05       0.10
   data required time                                                 0.10
   --------------------------------------------------------------------------
   data required time                                                 0.10
-  data arrival time                                                 -0.38
+  data arrival time                                                 -0.35
   --------------------------------------------------------------------------
-  slack (MET)                                                        0.29
+  slack (MET)                                                        0.25
 
 
-  Startpoint: u_boot_rom/dr_latched_reg_34_
-              (rising edge-triggered flip-flop clocked by jtag_tck)
-  Endpoint: u_boot_rom/dr_latched_reg_34_
-            (rising edge-triggered flip-flop clocked by jtag_tck)
+  Startpoint: blur_sink_valid_dly2_reg
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: blur_sink_valid_dly3_reg
+            (rising edge-triggered flip-flop clocked by sys_clk)
   Path Group: reg2reg
   Path Type: min
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
+  clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
-  u_boot_rom/dr_latched_reg_34_/CLK (DFFX1_HVT)           0.00       0.00 r
-  u_boot_rom/dr_latched_reg_34_/Q (DFFX1_HVT)             0.15       0.15 f
-  u_boot_rom/U166/Y (AO22X1_HVT)                          0.14       0.29 f
-  u_boot_rom/dr_latched_reg_34_/D (DFFX1_HVT)             0.11       0.40 f
-  data arrival time                                                  0.40
+  blur_sink_valid_dly2_reg/CLK (DFFX1_HVT)                0.00 #     0.00 r
+  blur_sink_valid_dly2_reg/Q (DFFX1_HVT)                  0.22       0.22 f
+  blur_sink_valid_dly3_reg/D (DFFX1_HVT)                  0.13       0.35 f
+  data arrival time                                                  0.35
 
-  clock jtag_tck (rise edge)                              0.00       0.00
+  clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
-  clock uncertainty                                       0.10       0.10
-  u_boot_rom/dr_latched_reg_34_/CLK (DFFX1_HVT)           0.00       0.10 r
-  library hold time                                       0.00       0.10
+  clock uncertainty                                       0.05       0.05
+  blur_sink_valid_dly3_reg/CLK (DFFX1_HVT)                0.00       0.05 r
+  library hold time                                       0.05       0.10
   data required time                                                 0.10
   --------------------------------------------------------------------------
   data required time                                                 0.10
-  data arrival time                                                 -0.40
+  data arrival time                                                 -0.35
   --------------------------------------------------------------------------
-  slack (MET)                                                        0.30
+  slack (MET)                                                        0.25
 
 
-  Startpoint: u_boot_rom/dr_latched_reg_33_
-              (rising edge-triggered flip-flop clocked by jtag_tck)
-  Endpoint: u_boot_rom/dr_latched_reg_33_
-            (rising edge-triggered flip-flop clocked by jtag_tck)
+  Startpoint: blur_sink_valid_dly3_reg
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: blur_pixel_valid0_reg
+            (rising edge-triggered flip-flop clocked by sys_clk)
   Path Group: reg2reg
   Path Type: min
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
+  clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
-  u_boot_rom/dr_latched_reg_33_/CLK (DFFX1_HVT)           0.00       0.00 r
-  u_boot_rom/dr_latched_reg_33_/Q (DFFX1_HVT)             0.15       0.15 f
-  u_boot_rom/U164/Y (AO22X1_HVT)                          0.14       0.29 f
-  u_boot_rom/dr_latched_reg_33_/D (DFFX1_HVT)             0.11       0.40 f
-  data arrival time                                                  0.40
+  blur_sink_valid_dly3_reg/CLK (DFFX1_HVT)                0.00 #     0.00 r
+  blur_sink_valid_dly3_reg/Q (DFFX1_HVT)                  0.22       0.22 f
+  blur_pixel_valid0_reg/D (DFFX1_HVT)                     0.13       0.35 f
+  data arrival time                                                  0.35
 
-  clock jtag_tck (rise edge)                              0.00       0.00
+  clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
-  clock uncertainty                                       0.10       0.10
-  u_boot_rom/dr_latched_reg_33_/CLK (DFFX1_HVT)           0.00       0.10 r
-  library hold time                                       0.00       0.10
+  clock uncertainty                                       0.05       0.05
+  blur_pixel_valid0_reg/CLK (DFFX1_HVT)                   0.00       0.05 r
+  library hold time                                       0.05       0.10
   data required time                                                 0.10
   --------------------------------------------------------------------------
   data required time                                                 0.10
-  data arrival time                                                 -0.40
+  data arrival time                                                 -0.35
   --------------------------------------------------------------------------
-  slack (MET)                                                        0.30
-
-
-  Startpoint: u_boot_rom/dr_latched_reg_32_
-              (rising edge-triggered flip-flop clocked by jtag_tck)
-  Endpoint: u_boot_rom/dr_latched_reg_32_
-            (rising edge-triggered flip-flop clocked by jtag_tck)
-  Path Group: reg2reg
-  Path Type: min
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
-
-  Point                                                   Incr       Path
-  --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  u_boot_rom/dr_latched_reg_32_/CLK (DFFX1_HVT)           0.00       0.00 r
-  u_boot_rom/dr_latched_reg_32_/Q (DFFX1_HVT)             0.15       0.15 f
-  u_boot_rom/U162/Y (AO22X1_HVT)                          0.14       0.29 f
-  u_boot_rom/dr_latched_reg_32_/D (DFFX1_HVT)             0.11       0.40 f
-  data arrival time                                                  0.40
-
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  clock uncertainty                                       0.10       0.10
-  u_boot_rom/dr_latched_reg_32_/CLK (DFFX1_HVT)           0.00       0.10 r
-  library hold time                                       0.00       0.10
-  data required time                                                 0.10
-  --------------------------------------------------------------------------
-  data required time                                                 0.10
-  data arrival time                                                 -0.40
-  --------------------------------------------------------------------------
-  slack (MET)                                                        0.30
-
-
-  Startpoint: u_boot_rom/dr_latched_reg_38_
-              (rising edge-triggered flip-flop clocked by jtag_tck)
-  Endpoint: u_boot_rom/dr_latched_reg_38_
-            (rising edge-triggered flip-flop clocked by jtag_tck)
-  Path Group: reg2reg
-  Path Type: min
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
-
-  Point                                                   Incr       Path
-  --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  u_boot_rom/dr_latched_reg_38_/CLK (DFFX1_HVT)           0.00       0.00 r
-  u_boot_rom/dr_latched_reg_38_/Q (DFFX1_HVT)             0.15       0.15 f
-  u_boot_rom/U174/Y (AO22X1_HVT)                          0.16       0.31 f
-  u_boot_rom/dr_latched_reg_38_/D (DFFX1_HVT)             0.11       0.42 f
-  data arrival time                                                  0.42
-
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  clock uncertainty                                       0.10       0.10
-  u_boot_rom/dr_latched_reg_38_/CLK (DFFX1_HVT)           0.00       0.10 r
-  library hold time                                       0.00       0.10
-  data required time                                                 0.10
-  --------------------------------------------------------------------------
-  data required time                                                 0.10
-  data arrival time                                                 -0.42
-  --------------------------------------------------------------------------
-  slack (MET)                                                        0.33
-
-
-  Startpoint: u_boot_rom/dr_latched_reg_37_
-              (rising edge-triggered flip-flop clocked by jtag_tck)
-  Endpoint: u_boot_rom/dr_latched_reg_37_
-            (rising edge-triggered flip-flop clocked by jtag_tck)
-  Path Group: reg2reg
-  Path Type: min
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
-
-  Point                                                   Incr       Path
-  --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  u_boot_rom/dr_latched_reg_37_/CLK (DFFX1_HVT)           0.00       0.00 r
-  u_boot_rom/dr_latched_reg_37_/Q (DFFX1_HVT)             0.15       0.15 f
-  u_boot_rom/U172/Y (AO22X1_HVT)                          0.16       0.31 f
-  u_boot_rom/dr_latched_reg_37_/D (DFFX1_HVT)             0.11       0.42 f
-  data arrival time                                                  0.42
-
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  clock uncertainty                                       0.10       0.10
-  u_boot_rom/dr_latched_reg_37_/CLK (DFFX1_HVT)           0.00       0.10 r
-  library hold time                                       0.00       0.10
-  data required time                                                 0.10
-  --------------------------------------------------------------------------
-  data required time                                                 0.10
-  data arrival time                                                 -0.42
-  --------------------------------------------------------------------------
-  slack (MET)                                                        0.33
-
-
-  Startpoint: u_boot_rom/dr_latched_reg_36_
-              (rising edge-triggered flip-flop clocked by jtag_tck)
-  Endpoint: u_boot_rom/dr_latched_reg_36_
-            (rising edge-triggered flip-flop clocked by jtag_tck)
-  Path Group: reg2reg
-  Path Type: min
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
-
-  Point                                                   Incr       Path
-  --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  u_boot_rom/dr_latched_reg_36_/CLK (DFFX1_HVT)           0.00       0.00 r
-  u_boot_rom/dr_latched_reg_36_/Q (DFFX1_HVT)             0.15       0.15 f
-  u_boot_rom/U170/Y (AO22X1_HVT)                          0.16       0.31 f
-  u_boot_rom/dr_latched_reg_36_/D (DFFX1_HVT)             0.11       0.42 f
-  data arrival time                                                  0.42
-
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  clock uncertainty                                       0.10       0.10
-  u_boot_rom/dr_latched_reg_36_/CLK (DFFX1_HVT)           0.00       0.10 r
-  library hold time                                       0.00       0.10
-  data required time                                                 0.10
-  --------------------------------------------------------------------------
-  data required time                                                 0.10
-  data arrival time                                                 -0.42
-  --------------------------------------------------------------------------
-  slack (MET)                                                        0.33
-
-
-  Startpoint: u_boot_rom/dr_latched_reg_35_
-              (rising edge-triggered flip-flop clocked by jtag_tck)
-  Endpoint: u_boot_rom/dr_latched_reg_35_
-            (rising edge-triggered flip-flop clocked by jtag_tck)
-  Path Group: reg2reg
-  Path Type: min
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
-
-  Point                                                   Incr       Path
-  --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  u_boot_rom/dr_latched_reg_35_/CLK (DFFX1_HVT)           0.00       0.00 r
-  u_boot_rom/dr_latched_reg_35_/Q (DFFX1_HVT)             0.15       0.15 f
-  u_boot_rom/U168/Y (AO22X1_HVT)                          0.16       0.31 f
-  u_boot_rom/dr_latched_reg_35_/D (DFFX1_HVT)             0.11       0.42 f
-  data arrival time                                                  0.42
-
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  clock uncertainty                                       0.10       0.10
-  u_boot_rom/dr_latched_reg_35_/CLK (DFFX1_HVT)           0.00       0.10 r
-  library hold time                                       0.00       0.10
-  data required time                                                 0.10
-  --------------------------------------------------------------------------
-  data required time                                                 0.10
-  data arrival time                                                 -0.42
-  --------------------------------------------------------------------------
-  slack (MET)                                                        0.33
+  slack (MET)                                                        0.25
 
 
   Startpoint: serial_sink_valid
@@ -369,7 +382,7 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
@@ -377,58 +390,93 @@ Wire Load Model Mode: enclosed
   clock network delay (ideal)                             0.00       0.00
   input external delay                                    0.50       0.50 f
   serial_sink_valid (in)                                  0.00       0.50 f
-  U3937/Y (NAND2X0_HVT)                                   0.16       0.67 r
-  U3938/Y (NAND2X0_HVT)                                   0.14       0.81 f
-  U3941/Y (AND2X1_HVT)                                    0.16       0.97 f
-  uart_core_rx_fifo_level0_reg_1_/D (DFFX1_HVT)           0.12       1.09 f
-  data arrival time                                                  1.09
+  U7941/Y (NAND4X0_HVT)                                   0.21       0.72 r
+  U7957/Y (OA221X1_HVT)                                   0.21       0.93 r
+  uart_core_rx_fifo_level0_reg_1_/D (DFFX1_HVT)           0.13       1.06 r
+  data arrival time                                                  1.06
 
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
   clock uncertainty                                       0.05       0.05
   uart_core_rx_fifo_level0_reg_1_/CLK (DFFX1_HVT)         0.00       0.05 r
-  library hold time                                       0.05       0.10
-  data required time                                                 0.10
+  library hold time                                       0.02       0.07
+  data required time                                                 0.07
   --------------------------------------------------------------------------
-  data required time                                                 0.10
-  data arrival time                                                 -1.09
+  data required time                                                 0.07
+  data arrival time                                                 -1.06
   --------------------------------------------------------------------------
   slack (MET)                                                        0.99
 
 
-  Startpoint: serial_sink_valid
+  Startpoint: serial_source_ready
               (input port clocked by sys_clk)
-  Endpoint: uart_core_rx_fifo_level0_reg_0_
+  Endpoint: uart_core_tx_fifo_readable_reg
             (rising edge-triggered flip-flop clocked by sys_clk)
   Path Group: in2reg
   Path Type: min
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
   input external delay                                    0.50       0.50 f
-  serial_sink_valid (in)                                  0.00       0.50 f
-  U3923/Y (AND2X1_HVT)                                    0.20       0.70 f
-  U3927/Y (XOR2X1_HVT)                                    0.32       1.02 f
-  uart_core_rx_fifo_level0_reg_0_/D (DFFX1_HVT)           0.12       1.14 f
-  data arrival time                                                  1.14
+  serial_source_ready (in)                                0.00       0.50 f
+  U5402/Y (OR2X1_HVT)                                     0.21       0.71 f
+  U7696/Y (NAND3X0_HVT)                                   0.24       0.95 r
+  uart_core_tx_fifo_readable_reg/D (DFFX2_LVT)            0.16       1.11 r
+  data arrival time                                                  1.11
 
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
   clock uncertainty                                       0.05       0.05
-  uart_core_rx_fifo_level0_reg_0_/CLK (DFFX1_HVT)         0.00       0.05 r
+  uart_core_tx_fifo_readable_reg/CLK (DFFX2_LVT)          0.00       0.05 r
+  library hold time                                      -0.01       0.04
+  data required time                                                 0.04
+  --------------------------------------------------------------------------
+  data required time                                                 0.04
+  data arrival time                                                 -1.11
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.07
+
+
+  Startpoint: serial_source_ready
+              (input port clocked by sys_clk)
+  Endpoint: uart_core_tx_fifo_level0_reg_4_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: in2reg
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.50       0.50 r
+  serial_source_ready (in)                                0.00       0.50 r
+  U5402/Y (OR2X1_HVT)                                     0.21       0.71 r
+  U5409/Y (NAND2X0_HVT)                                   0.23       0.94 f
+  U7698/Y (OA221X1_HVT)                                   0.20       1.14 f
+  uart_core_tx_fifo_level0_reg_4_/D (DFFX1_HVT)           0.13       1.28 f
+  data arrival time                                                  1.28
+
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.05       0.05
+  uart_core_tx_fifo_level0_reg_4_/CLK (DFFX1_HVT)         0.00       0.05 r
   library hold time                                       0.05       0.10
   data required time                                                 0.10
   --------------------------------------------------------------------------
   data required time                                                 0.10
-  data arrival time                                                 -1.14
+  data arrival time                                                 -1.28
   --------------------------------------------------------------------------
-  slack (MET)                                                        1.04
+  slack (MET)                                                        1.18
 
 
   Startpoint: serial_sink_valid
@@ -440,19 +488,19 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
-  input external delay                                    0.50       0.50 r
-  serial_sink_valid (in)                                  0.00       0.50 r
-  U3939/Y (INVX0_HVT)                                     0.19       0.69 f
-  U3940/Y (OR3X1_HVT)                                     0.20       0.90 f
-  U3988/Y (AO22X1_HVT)                                    0.22       1.12 f
-  uart_core_rx_fifo_level0_reg_2_/D (DFFX1_HVT)           0.12       1.24 f
-  data arrival time                                                  1.24
+  input external delay                                    0.50       0.50 f
+  serial_sink_valid (in)                                  0.00       0.50 f
+  U7941/Y (NAND4X0_HVT)                                   0.21       0.72 r
+  U7942/Y (NAND2X0_HVT)                                   0.20       0.91 f
+  U7947/Y (AO22X1_HVT)                                    0.24       1.15 f
+  uart_core_rx_fifo_level0_reg_2_/D (DFFX1_HVT)           0.13       1.29 f
+  data arrival time                                                  1.29
 
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
@@ -462,9 +510,45 @@ Wire Load Model Mode: enclosed
   data required time                                                 0.10
   --------------------------------------------------------------------------
   data required time                                                 0.10
-  data arrival time                                                 -1.24
+  data arrival time                                                 -1.29
   --------------------------------------------------------------------------
-  slack (MET)                                                        1.14
+  slack (MET)                                                        1.19
+
+
+  Startpoint: serial_source_ready
+              (input port clocked by sys_clk)
+  Endpoint: uart_core_tx_fifo_level0_reg_3_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: in2reg
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.50       0.50 r
+  serial_source_ready (in)                                0.00       0.50 r
+  U5402/Y (OR2X1_HVT)                                     0.21       0.71 r
+  U5409/Y (NAND2X0_HVT)                                   0.23       0.94 f
+  U4946/Y (NAND3X0_HVT)                                   0.19       1.13 r
+  uart_core_tx_fifo_level0_reg_3_/D (DFFX1_HVT)           0.13       1.26 r
+  data arrival time                                                  1.26
+
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.05       0.05
+  uart_core_tx_fifo_level0_reg_3_/CLK (DFFX1_HVT)         0.00       0.05 r
+  library hold time                                       0.02       0.07
+  data required time                                                 0.07
+  --------------------------------------------------------------------------
+  data required time                                                 0.07
+  data arrival time                                                 -1.26
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.20
 
 
   Startpoint: serial_sink_valid
@@ -476,7 +560,7 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
@@ -484,13 +568,12 @@ Wire Load Model Mode: enclosed
   clock network delay (ideal)                             0.00       0.00
   input external delay                                    0.50       0.50 f
   serial_sink_valid (in)                                  0.00       0.50 f
-  U3939/Y (INVX0_HVT)                                     0.18       0.69 r
-  U3940/Y (OR3X1_HVT)                                     0.20       0.89 r
-  U3982/Y (INVX0_HVT)                                     0.20       1.08 f
-  U3983/Y (AND2X1_HVT)                                    0.18       1.26 f
-  U3987/Y (AO22X1_HVT)                                    0.21       1.47 f
-  uart_core_rx_fifo_level0_reg_3_/D (DFFX1_HVT)           0.12       1.59 f
-  data arrival time                                                  1.59
+  U7941/Y (NAND4X0_HVT)                                   0.21       0.72 r
+  U7942/Y (NAND2X0_HVT)                                   0.20       0.91 f
+  U7943/Y (OA221X1_HVT)                                   0.23       1.15 f
+  U7946/Y (AO22X1_HVT)                                    0.23       1.38 f
+  uart_core_rx_fifo_level0_reg_3_/D (DFFX1_HVT)           0.13       1.51 f
+  data arrival time                                                  1.51
 
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
@@ -500,225 +583,433 @@ Wire Load Model Mode: enclosed
   data required time                                                 0.10
   --------------------------------------------------------------------------
   data required time                                                 0.10
-  data arrival time                                                 -1.59
+  data arrival time                                                 -1.51
   --------------------------------------------------------------------------
-  slack (MET)                                                        1.49
+  slack (MET)                                                        1.41
 
 
-  Startpoint: serial_sink_valid
+  Startpoint: serial_sink_data[0]
               (input port clocked by sys_clk)
-  Endpoint: uart_core_rx_fifo_level0_reg_4_
+  Endpoint: storage_1_reg_5__0_
             (rising edge-triggered flip-flop clocked by sys_clk)
   Path Group: in2reg
   Path Type: min
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  input external delay                     0.50       0.50 f
+  serial_sink_data[0] (in)                 0.02       0.52 f
+  U7830/Y (AO22X1_HVT)                     0.87       1.39 f
+  storage_1_reg_5__0_/D (DFFX1_HVT)        0.13       1.53 f
+  data arrival time                                   1.53
+
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.05       0.05
+  storage_1_reg_5__0_/CLK (DFFX1_HVT)      0.00       0.05 r
+  library hold time                        0.05       0.10
+  data required time                                  0.10
+  -----------------------------------------------------------
+  data required time                                  0.10
+  data arrival time                                  -1.53
+  -----------------------------------------------------------
+  slack (MET)                                         1.43
+
+
+  Startpoint: serial_sink_data[1]
+              (input port clocked by sys_clk)
+  Endpoint: storage_1_reg_5__1_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: in2reg
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  input external delay                     0.50       0.50 f
+  serial_sink_data[1] (in)                 0.02       0.52 f
+  U7829/Y (AO22X1_HVT)                     0.87       1.39 f
+  storage_1_reg_5__1_/D (DFFX1_HVT)        0.13       1.53 f
+  data arrival time                                   1.53
+
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.05       0.05
+  storage_1_reg_5__1_/CLK (DFFX1_HVT)      0.00       0.05 r
+  library hold time                        0.05       0.10
+  data required time                                  0.10
+  -----------------------------------------------------------
+  data required time                                  0.10
+  data arrival time                                  -1.53
+  -----------------------------------------------------------
+  slack (MET)                                         1.43
+
+
+  Startpoint: serial_sink_data[2]
+              (input port clocked by sys_clk)
+  Endpoint: storage_1_reg_5__2_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: in2reg
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  input external delay                     0.50       0.50 f
+  serial_sink_data[2] (in)                 0.02       0.52 f
+  U7828/Y (AO22X1_HVT)                     0.87       1.39 f
+  storage_1_reg_5__2_/D (DFFX1_HVT)        0.13       1.53 f
+  data arrival time                                   1.53
+
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.05       0.05
+  storage_1_reg_5__2_/CLK (DFFX1_HVT)      0.00       0.05 r
+  library hold time                        0.05       0.10
+  data required time                                  0.10
+  -----------------------------------------------------------
+  data required time                                  0.10
+  data arrival time                                  -1.53
+  -----------------------------------------------------------
+  slack (MET)                                         1.43
+
+
+  Startpoint: serial_sink_data[0]
+              (input port clocked by sys_clk)
+  Endpoint: storage_1_reg_0__0_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: in2reg
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  input external delay                     0.50       0.50 f
+  serial_sink_data[0] (in)                 0.02       0.52 f
+  U7813/Y (AO22X1_HVT)                     0.87       1.39 f
+  storage_1_reg_0__0_/D (DFFX1_HVT)        0.13       1.53 f
+  data arrival time                                   1.53
+
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.05       0.05
+  storage_1_reg_0__0_/CLK (DFFX1_HVT)      0.00       0.05 r
+  library hold time                        0.05       0.10
+  data required time                                  0.10
+  -----------------------------------------------------------
+  data required time                                  0.10
+  data arrival time                                  -1.53
+  -----------------------------------------------------------
+  slack (MET)                                         1.43
+
+
+  Startpoint: uart_core_tx_fifo_readable_reg
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: serial_source_valid
+            (output port clocked by sys_clk)
+  Path Group: reg2out
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
-  input external delay                                    0.50       0.50 f
-  serial_sink_valid (in)                                  0.00       0.50 f
-  U3939/Y (INVX0_HVT)                                     0.18       0.69 r
-  U3940/Y (OR3X1_HVT)                                     0.20       0.89 r
-  U3982/Y (INVX0_HVT)                                     0.20       1.08 f
-  U3983/Y (AND2X1_HVT)                                    0.18       1.26 f
-  U3984/Y (AND2X1_HVT)                                    0.20       1.46 f
-  U3985/SO (HADDX1_HVT)                                   0.28       1.74 f
-  uart_core_rx_fifo_level0_reg_4_/D (DFFX1_HVT)           0.12       1.87 f
-  data arrival time                                                  1.87
+  uart_core_tx_fifo_readable_reg/CLK (DFFX2_LVT)          0.00 #     0.00 r
+  uart_core_tx_fifo_readable_reg/Q (DFFX2_LVT)            0.09       0.09 r
+  serial_source_valid (out)                               3.23       3.32 r
+  data arrival time                                                  3.32
 
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
   clock uncertainty                                       0.05       0.05
-  uart_core_rx_fifo_level0_reg_4_/CLK (DFFX1_HVT)         0.00       0.05 r
-  library hold time                                       0.05       0.10
-  data required time                                                 0.10
+  output external delay                                  -0.50      -0.45
+  data required time                                                -0.45
   --------------------------------------------------------------------------
-  data required time                                                 0.10
-  data arrival time                                                 -1.87
+  data required time                                                -0.45
+  data arrival time                                                 -3.32
   --------------------------------------------------------------------------
-  slack (MET)                                                        1.77
+  slack (MET)                                                        3.77
 
 
-  Startpoint: jtag_tdi (input port clocked by jtag_tck)
-  Endpoint: u_boot_rom/dr_shift_reg_45_
-            (rising edge-triggered flip-flop clocked by jtag_tck)
-  Path Group: in2reg
+  Startpoint: storage_dat1_reg_7_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: serial_source_data[7]
+            (output port clocked by sys_clk)
+  Path Group: reg2out
   Path Type: min
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
-  Point                                                   Incr       Path
-  --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  input external delay                                    2.00       2.00 f
-  jtag_tdi (in)                                           0.00       2.00 f
-  u_boot_rom/jtag_tdi (rom_32k_blackbox)                  0.00       2.00 f
-  u_boot_rom/U191/Y (AO22X1_HVT)                          0.16       2.16 f
-  u_boot_rom/dr_shift_reg_45_/D (DFFX1_HVT)               0.11       2.27 f
-  data arrival time                                                  2.27
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  storage_dat1_reg_7_/CLK (DFFX2_HVT)      0.00 #     0.00 r
+  storage_dat1_reg_7_/Q (DFFX2_HVT)        0.24       0.24 r
+  serial_source_data[7] (out)              3.94       4.18 r
+  data arrival time                                   4.18
 
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  clock uncertainty                                       0.10       0.10
-  u_boot_rom/dr_shift_reg_45_/CLK (DFFX1_HVT)             0.00       0.10 r
-  library hold time                                       0.00       0.10
-  data required time                                                 0.10
-  --------------------------------------------------------------------------
-  data required time                                                 0.10
-  data arrival time                                                 -2.27
-  --------------------------------------------------------------------------
-  slack (MET)                                                        2.17
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.05       0.05
+  output external delay                   -0.50      -0.45
+  data required time                                 -0.45
+  -----------------------------------------------------------
+  data required time                                 -0.45
+  data arrival time                                  -4.18
+  -----------------------------------------------------------
+  slack (MET)                                         4.63
 
 
-  Startpoint: jtag_tms (input port clocked by jtag_tck)
-  Endpoint: u_boot_rom/tap_state_reg_3_
-            (rising edge-triggered flip-flop clocked by jtag_tck)
-  Path Group: in2reg
+  Startpoint: storage_dat1_reg_6_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: serial_source_data[6]
+            (output port clocked by sys_clk)
+  Path Group: reg2out
   Path Type: min
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
-  Point                                                   Incr       Path
-  --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  input external delay                                    2.00       2.00 f
-  jtag_tms (in)                                           0.01       2.01 f
-  u_boot_rom/jtag_tms (rom_32k_blackbox)                  0.00       2.01 f
-  u_boot_rom/U75/Y (AND4X1_HVT)                           0.26       2.27 f
-  u_boot_rom/tap_state_reg_3_/D (DFFX1_HVT)               0.11       2.38 f
-  data arrival time                                                  2.38
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  storage_dat1_reg_6_/CLK (DFFX2_HVT)      0.00 #     0.00 r
+  storage_dat1_reg_6_/Q (DFFX2_HVT)        0.24       0.24 r
+  serial_source_data[6] (out)              3.94       4.18 r
+  data arrival time                                   4.18
 
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  clock uncertainty                                       0.10       0.10
-  u_boot_rom/tap_state_reg_3_/CLK (DFFX1_HVT)             0.00       0.10 r
-  library hold time                                       0.00       0.10
-  data required time                                                 0.10
-  --------------------------------------------------------------------------
-  data required time                                                 0.10
-  data arrival time                                                 -2.38
-  --------------------------------------------------------------------------
-  slack (MET)                                                        2.29
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.05       0.05
+  output external delay                   -0.50      -0.45
+  data required time                                 -0.45
+  -----------------------------------------------------------
+  data required time                                 -0.45
+  data arrival time                                  -4.18
+  -----------------------------------------------------------
+  slack (MET)                                         4.63
 
 
-  Startpoint: jtag_tms (input port clocked by jtag_tck)
-  Endpoint: u_boot_rom/tap_state_reg_1_
-            (rising edge-triggered flip-flop clocked by jtag_tck)
-  Path Group: in2reg
+  Startpoint: storage_dat1_reg_5_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: serial_source_data[5]
+            (output port clocked by sys_clk)
+  Path Group: reg2out
   Path Type: min
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
-  Point                                                   Incr       Path
-  --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  input external delay                                    2.00       2.00 f
-  jtag_tms (in)                                           0.01       2.01 f
-  u_boot_rom/jtag_tms (rom_32k_blackbox)                  0.00       2.01 f
-  u_boot_rom/U88/Y (AO22X1_HVT)                           0.29       2.30 f
-  u_boot_rom/tap_state_reg_1_/D (DFFX1_HVT)               0.11       2.41 f
-  data arrival time                                                  2.41
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  storage_dat1_reg_5_/CLK (DFFX2_HVT)      0.00 #     0.00 r
+  storage_dat1_reg_5_/Q (DFFX2_HVT)        0.24       0.24 r
+  serial_source_data[5] (out)              3.94       4.18 r
+  data arrival time                                   4.18
 
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  clock uncertainty                                       0.10       0.10
-  u_boot_rom/tap_state_reg_1_/CLK (DFFX1_HVT)             0.00       0.10 r
-  library hold time                                       0.00       0.10
-  data required time                                                 0.10
-  --------------------------------------------------------------------------
-  data required time                                                 0.10
-  data arrival time                                                 -2.41
-  --------------------------------------------------------------------------
-  slack (MET)                                                        2.31
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.05       0.05
+  output external delay                   -0.50      -0.45
+  data required time                                 -0.45
+  -----------------------------------------------------------
+  data required time                                 -0.45
+  data arrival time                                  -4.18
+  -----------------------------------------------------------
+  slack (MET)                                         4.63
 
 
-  Startpoint: jtag_tms (input port clocked by jtag_tck)
-  Endpoint: u_boot_rom/tap_state_reg_0_
-            (rising edge-triggered flip-flop clocked by jtag_tck)
-  Path Group: in2reg
+  Startpoint: storage_dat1_reg_4_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: serial_source_data[4]
+            (output port clocked by sys_clk)
+  Path Group: reg2out
   Path Type: min
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
-  Point                                                   Incr       Path
-  --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  input external delay                                    2.00       2.00 f
-  jtag_tms (in)                                           0.01       2.01 f
-  u_boot_rom/jtag_tms (rom_32k_blackbox)                  0.00       2.01 f
-  u_boot_rom/U90/Y (AO22X1_HVT)                           0.27       2.28 f
-  u_boot_rom/U91/Y (AO22X1_HVT)                           0.14       2.42 f
-  u_boot_rom/tap_state_reg_0_/D (DFFX1_HVT)               0.11       2.53 f
-  data arrival time                                                  2.53
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  storage_dat1_reg_4_/CLK (DFFX2_HVT)      0.00 #     0.00 r
+  storage_dat1_reg_4_/Q (DFFX2_HVT)        0.24       0.24 r
+  serial_source_data[4] (out)              3.94       4.18 r
+  data arrival time                                   4.18
 
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  clock uncertainty                                       0.10       0.10
-  u_boot_rom/tap_state_reg_0_/CLK (DFFX1_HVT)             0.00       0.10 r
-  library hold time                                       0.00       0.10
-  data required time                                                 0.10
-  --------------------------------------------------------------------------
-  data required time                                                 0.10
-  data arrival time                                                 -2.53
-  --------------------------------------------------------------------------
-  slack (MET)                                                        2.43
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.05       0.05
+  output external delay                   -0.50      -0.45
+  data required time                                 -0.45
+  -----------------------------------------------------------
+  data required time                                 -0.45
+  data arrival time                                  -4.18
+  -----------------------------------------------------------
+  slack (MET)                                         4.63
 
 
-  Startpoint: jtag_tms (input port clocked by jtag_tck)
-  Endpoint: u_boot_rom/tap_state_reg_2_
-            (rising edge-triggered flip-flop clocked by jtag_tck)
-  Path Group: in2reg
+  Startpoint: storage_dat1_reg_3_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: serial_source_data[3]
+            (output port clocked by sys_clk)
+  Path Group: reg2out
   Path Type: min
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
-  Point                                                   Incr       Path
-  --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  input external delay                                    2.00       2.00 r
-  jtag_tms (in)                                           0.01       2.01 r
-  u_boot_rom/jtag_tms (rom_32k_blackbox)                  0.00       2.01 r
-  u_boot_rom/U80/Y (INVX0_HVT)                            0.28       2.28 f
-  u_boot_rom/U81/Y (OA221X1_HVT)                          0.22       2.51 f
-  u_boot_rom/tap_state_reg_2_/D (DFFX1_HVT)               0.11       2.62 f
-  data arrival time                                                  2.62
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  storage_dat1_reg_3_/CLK (DFFX2_HVT)      0.00 #     0.00 r
+  storage_dat1_reg_3_/Q (DFFX2_HVT)        0.24       0.24 r
+  serial_source_data[3] (out)              3.94       4.18 r
+  data arrival time                                   4.18
 
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  clock uncertainty                                       0.10       0.10
-  u_boot_rom/tap_state_reg_2_/CLK (DFFX1_HVT)             0.00       0.10 r
-  library hold time                                       0.00       0.10
-  data required time                                                 0.10
-  --------------------------------------------------------------------------
-  data required time                                                 0.10
-  data arrival time                                                 -2.62
-  --------------------------------------------------------------------------
-  slack (MET)                                                        2.52
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.05       0.05
+  output external delay                   -0.50      -0.45
+  data required time                                 -0.45
+  -----------------------------------------------------------
+  data required time                                 -0.45
+  data arrival time                                  -4.18
+  -----------------------------------------------------------
+  slack (MET)                                         4.63
+
+
+  Startpoint: storage_dat1_reg_2_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: serial_source_data[2]
+            (output port clocked by sys_clk)
+  Path Group: reg2out
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  storage_dat1_reg_2_/CLK (DFFX2_HVT)      0.00 #     0.00 r
+  storage_dat1_reg_2_/Q (DFFX2_HVT)        0.24       0.24 r
+  serial_source_data[2] (out)              3.94       4.18 r
+  data arrival time                                   4.18
+
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.05       0.05
+  output external delay                   -0.50      -0.45
+  data required time                                 -0.45
+  -----------------------------------------------------------
+  data required time                                 -0.45
+  data arrival time                                  -4.18
+  -----------------------------------------------------------
+  slack (MET)                                         4.63
+
+
+  Startpoint: storage_dat1_reg_1_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: serial_source_data[1]
+            (output port clocked by sys_clk)
+  Path Group: reg2out
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  storage_dat1_reg_1_/CLK (DFFX2_HVT)      0.00 #     0.00 r
+  storage_dat1_reg_1_/Q (DFFX2_HVT)        0.24       0.24 r
+  serial_source_data[1] (out)              3.94       4.18 r
+  data arrival time                                   4.18
+
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.05       0.05
+  output external delay                   -0.50      -0.45
+  data required time                                 -0.45
+  -----------------------------------------------------------
+  data required time                                 -0.45
+  data arrival time                                  -4.18
+  -----------------------------------------------------------
+  slack (MET)                                         4.63
+
+
+  Startpoint: storage_dat1_reg_0_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: serial_source_data[0]
+            (output port clocked by sys_clk)
+  Path Group: reg2out
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  storage_dat1_reg_0_/CLK (DFFX2_HVT)      0.00 #     0.00 r
+  storage_dat1_reg_0_/Q (DFFX2_HVT)        0.24       0.24 r
+  serial_source_data[0] (out)              3.94       4.18 r
+  data arrival time                                   4.18
+
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.05       0.05
+  output external delay                   -0.50      -0.45
+  data required time                                 -0.45
+  -----------------------------------------------------------
+  data required time                                 -0.45
+  data arrival time                                  -4.18
+  -----------------------------------------------------------
+  slack (MET)                                         4.63
 
 
   Startpoint: uart_core_rx_fifo_level0_reg_4_
@@ -730,17 +1021,17 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
-  uart_core_rx_fifo_level0_reg_4_/CLK (DFFX1_HVT)         0.00       0.00 r
+  uart_core_rx_fifo_level0_reg_4_/CLK (DFFX1_HVT)         0.00 #     0.00 r
   uart_core_rx_fifo_level0_reg_4_/Q (DFFX1_HVT)           0.20       0.20 r
-  U3925/Y (NAND2X2_HVT)                                   0.24       0.45 f
-  serial_sink_ready (out)                                 3.54       3.99 f
-  data arrival time                                                  3.99
+  U3964/Y (NAND2X2_HVT)                                   0.26       0.46 f
+  serial_sink_ready (out)                                 4.57       5.03 f
+  data arrival time                                                  5.03
 
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
@@ -749,42 +1040,9 @@ Wire Load Model Mode: enclosed
   data required time                                                -0.45
   --------------------------------------------------------------------------
   data required time                                                -0.45
-  data arrival time                                                 -3.99
+  data arrival time                                                 -5.03
   --------------------------------------------------------------------------
-  slack (MET)                                                        4.44
-
-
-  Startpoint: u_boot_rom/dr_shift_reg_0_
-              (rising edge-triggered flip-flop clocked by jtag_tck)
-  Endpoint: jtag_tdo (output port clocked by jtag_tck)
-  Path Group: reg2out
-  Path Type: min
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-
-  Point                                                   Incr       Path
-  --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  u_boot_rom/dr_shift_reg_0_/CLK (DFFX1_HVT)              0.00       0.00 r
-  u_boot_rom/dr_shift_reg_0_/QN (DFFX1_HVT)               0.11       0.11 f
-  u_boot_rom/jtag_tdo_BAR (rom_32k_blackbox)              0.00       0.11 f
-  U3924/Y (INVX2_HVT)                                     0.32       0.42 r
-  jtag_tdo (out)                                          2.94       3.36 r
-  data arrival time                                                  3.36
-
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  clock uncertainty                                       0.10       0.10
-  output external delay                                  -2.00      -1.90
-  data required time                                                -1.90
-  --------------------------------------------------------------------------
-  data required time                                                -1.90
-  data arrival time                                                 -3.36
-  --------------------------------------------------------------------------
-  slack (MET)                                                        5.26
+  slack (MET)                                                        5.48
 
 
 1

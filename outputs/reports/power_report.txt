@@ -1,7 +1,6 @@
 Information: Propagating switching activity (high effort zero delay simulation). (PWR-6)
-Warning: Design has unannotated primary inputs. (PWR-414)
-Warning: Design has unannotated sequential cell outputs. (PWR-415)
-Warning: Design has unannotated black box outputs. (PWR-428)
+Warning: The derived static probability value (0.500000) for the clock net 'jtag_tck' conflicts with the annotated value (0.000000). Using the annotated value. (PWR-12)
+Warning: The derived toggle rate value (0.020000) for the clock net 'jtag_tck' conflicts with the annotated value (0.000000). Using the annotated value. (PWR-12)
  
 ****************************************
 Report : power
@@ -9,13 +8,15 @@ Report : power
         -analysis_effort high
 Design : soc_top
 Version: W-2024.09-SP5-4
-Date   : Fri Nov 27 21:26:25 2026
+Date   : Sat Dec  5 21:19:22 2026
 ****************************************
 
 
 Library(s) Used:
 
     saed32hvt_tt1p05v25c (File: /tools/pdk/synopsys/saed32/SAED32_EDK/lib/stdcell_hvt/db_nldm/saed32hvt_tt1p05v25c.db)
+    saed32lvt_tt1p05v25c (File: /tools/pdk/synopsys/saed32/SAED32_EDK/lib/stdcell_lvt/db_nldm/saed32lvt_tt1p05v25c.db)
+    saed32rvt_tt1p05v25c (File: /tools/pdk/synopsys/saed32/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db)
     saed32sram_tt1p05v25c (File: /tools/pdk/synopsys/saed32/SAED32_EDK/lib/sram/db_nldm/saed32sram_tt1p05v25c.db)
 
 
@@ -24,9 +25,12 @@ Wire Load Model Mode: enclosed
 
 Design        Wire Load Model            Library
 ------------------------------------------------
-soc_top                2000000           saed32hvt_tt1p05v25c
+soc_top                4000000           saed32hvt_tt1p05v25c
 rom_32k_blackbox       1000000           saed32hvt_tt1p05v25c
 sram_32k_blackbox      1000000           saed32hvt_tt1p05v25c
+VexRiscv               1000000           saed32hvt_tt1p05v25c
+InstructionCache       540000            saed32hvt_tt1p05v25c
+DataCache              540000            saed32hvt_tt1p05v25c
 
 
 Global Operating Voltage = 1.05 
@@ -42,7 +46,11 @@ Power-specific unit information :
                                        Switch   Int      Leak     Total
 Hierarchy                              Power    Power    Power    Power    %
 --------------------------------------------------------------------------------
-soc_top                                   0.213 1.86e+03 4.74e+06 1.87e+03 100.0
-  u_main_sram (sram_32k_blackbox)         0.000 1.01e+03    0.000 1.01e+03  53.9
-  u_boot_rom (rom_32k_blackbox)           0.211  852.467 4.46e+06  857.136  45.9
+soc_top                                 521.529 4.73e+04 1.67e+10 6.45e+04 100.0
+  VexRiscv (VexRiscv)                   513.035 4.86e+04 1.57e+10 6.47e+04 100.3
+    dataCache_1 (DataCache)             194.799 2.33e+04 3.87e+09 2.74e+04  42.4
+    IBusCachedPlugin_cache (InstructionCache)
+                                        192.350 2.33e+04 4.76e+09 2.82e+04  43.7
+  u_main_sram (sram_32k_blackbox)         2.441      N/A 5.67e+06      N/A   N/A
+  u_boot_rom (rom_32k_blackbox)           1.650      N/A 7.51e+06      N/A   N/A
 1

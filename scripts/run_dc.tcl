@@ -37,9 +37,11 @@ group_path -name reg2out -to [all_outputs]
 
 # Preserva apenas as fronteiras principais para os relatórios hierárquicos
 set_ungroup [get_cells {VexRiscv u_boot_rom u_main_sram}] false
+set_boundary_optimization [get_cells {VexRiscv u_boot_rom u_main_sram}] false
+set_dont_touch [get_nets {simsoc_dat_r[*] simsoc_adr[*]}]
 
-compile_ultra
-compile_ultra -incremental -timing_high_effort_script
+compile_ultra -no_boundary_optimization
+compile_ultra -incremental -no_boundary_optimization -timing_high_effort_script
 
 change_names -rules verilog -hierarchy
 write -format verilog -hierarchy -output ../outputs/netlist/soc_top_mapped.v
@@ -47,7 +49,7 @@ write -format ddc     -hierarchy -output ../outputs/netlist/soc_top_mapped.ddc
 write_sdc ../outputs/netlist/soc_top_mapped.sdc
 
 if {[file exists "../inputs/saif/soc_top.saif"] && [file size "../inputs/saif/soc_top.saif"] > 0} {
-    read_saif -auto_map_names -input ../inputs/saif/soc_top.saif -instance tb_soc_top/uut -verbose
+    read_saif -auto_map_names -input ../inputs/saif/soc_top.saif -instance tb_soc_top_gls/uut -verbose
     report_saif -hier > ../outputs/reports/saif_annotation.txt
 }
 

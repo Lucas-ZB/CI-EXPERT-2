@@ -3,18 +3,18 @@
 Report : qor
 Design : soc_top
 Version: W-2024.09-SP5-4
-Date   : Fri Nov 27 21:26:25 2026
+Date   : Sat Dec  5 21:07:14 2026
 ****************************************
 
 
   Timing Path Group 'reg2reg'
   -----------------------------------
-  Levels of Logic:               5.00
-  Critical Path Length:          1.97
-  Critical Path Slack:           7.69
+  Levels of Logic:              54.00
+  Critical Path Length:         10.73
+  Critical Path Slack:          -1.06
   Critical Path Clk Period:     10.00
-  Total Negative Slack:          0.00
-  No. of Violating Paths:        0.00
+  Total Negative Slack:       -219.33
+  No. of Violating Paths:      721.00
   Worst Hold Violation:          0.00
   Total Hold Violation:          0.00
   No. of Hold Violations:        0.00
@@ -22,9 +22,9 @@ Date   : Fri Nov 27 21:26:25 2026
 
   Timing Path Group 'in2reg'
   -----------------------------------
-  Levels of Logic:               6.00
-  Critical Path Length:          1.92
-  Critical Path Slack:           5.73
+  Levels of Logic:               9.00
+  Critical Path Length:          4.30
+  Critical Path Slack:           3.35
   Critical Path Clk Period:     10.00
   Total Negative Slack:          0.00
   No. of Violating Paths:        0.00
@@ -36,8 +36,8 @@ Date   : Fri Nov 27 21:26:25 2026
   Timing Path Group 'reg2out'
   -----------------------------------
   Levels of Logic:               2.00
-  Critical Path Length:          4.32
-  Critical Path Slack:           3.38
+  Critical Path Length:          5.52
+  Critical Path Slack:           2.18
   Critical Path Clk Period:     10.00
   Total Negative Slack:          0.00
   No. of Violating Paths:        0.00
@@ -49,39 +49,40 @@ Date   : Fri Nov 27 21:26:25 2026
 
   Cell Count
   -----------------------------------
-  Hierarchical Cell Count:          2
-  Hierarchical Port Count:        133
-  Leaf Cell Count:                341
-  Buf/Inv Cell Count:              52
-  Buf Cell Count:                   3
-  Inv Cell Count:                  49
+  Hierarchical Cell Count:          5
+  Hierarchical Port Count:       1158
+  Leaf Cell Count:             233895
+  Buf/Inv Cell Count:           18017
+  Buf Cell Count:                6910
+  Inv Cell Count:               11107
   CT Buf/Inv Cell Count:            0
-  Combinational Cell Count:       205
-  Sequential Cell Count:          136
+  Combinational Cell Count:    157968
+  Sequential Cell Count:        75927
   Macro Count:                      0
   -----------------------------------
 
 
   Area
   -----------------------------------
-  Combinational Area:      436.873540
-  Noncombinational Area:   687.205399
-  Buf/Inv Area:             68.618881
-  Total Buffer Area:             6.10
-  Total Inverter Area:          62.52
+  Combinational Area:   384950.901465
+  Noncombinational Area:
+                        501550.150725
+  Buf/Inv Area:          28942.427736
+  Total Buffer Area:         14386.33
+  Total Inverter Area:       14556.10
   Macro/Black Box Area:
                        1621365.875000
-  Net Area:               2649.342981
+  Net Area:            1024493.321803
   -----------------------------------
-  Cell Area:           1622489.953939
-  Design Area:         1625139.296920
+  Cell Area:           2507866.927190
+  Design Area:         3532360.248993
 
 
   Design Rules
   -----------------------------------
-  Total Number of Nets:           488
-  Nets With Violations:             0
-  Max Trans Violations:             0
+  Total Number of Nets:        236181
+  Nets With Violations:             2
+  Max Trans Violations:             2
   Max Cap Violations:               0
   -----------------------------------
 
@@ -90,16 +91,16 @@ Date   : Fri Nov 27 21:26:25 2026
 
   Compile CPU Statistics
   -----------------------------------------
-  Resource Sharing:                    0.00
-  Logic Optimization:                  0.02
-  Mapping Optimization:                3.68
+  Resource Sharing:                    0.07
+  Logic Optimization:                 23.50
+  Mapping Optimization:              232.84
   -----------------------------------------
-  Overall Compile Time:                9.02
-  Overall Compile Wall Clock Time:     9.62
+  Overall Compile Time:              534.27
+  Overall Compile Wall Clock Time:   537.25
 
   --------------------------------------------------------------------
 
-  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+  Design  WNS: 1.06  TNS: 219.33  Number of Violating Paths: 721
 
 
   Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0

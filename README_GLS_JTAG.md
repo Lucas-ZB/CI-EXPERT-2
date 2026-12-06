@@ -15,4 +15,4 @@ A sincronização entre a gravação das SRAMs e o início da execução do VexR
 ## 3. Status atual
 - [x] Carga JTAG das 416 palavras validada no VCS com macros `SRAM1RW512x32`.
 - [x] Anotação SDF sem erros na netlist mapeada.
-- [ ] Ajuste final de restrições no Design Compiler para preservar a conexão de `dout` da `u_boot_rom` ao barramento Wishbone antes do *merge* na `main`.
+- [x] Ajuste final de restrições no Design Compiler concluído e GLS com SDF + SAIF validada (`[GLS TIMING PASS]`).

@@ -6,747 +6,1287 @@ Report : timing
         -max_paths 10
 Design : soc_top
 Version: W-2024.09-SP5-4
-Date   : Fri Nov 27 21:26:25 2026
+Date   : Sat Dec  5 21:06:45 2026
 ****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
 
 Operating Conditions: tt1p05v25c   Library: saed32hvt_tt1p05v25c
 Wire Load Model Mode: enclosed
 
-  Startpoint: uart_core_rx_fifo_level0_reg_1_
+  Startpoint: VexRiscv/memory_DivPlugin_rs1_reg_31_
               (rising edge-triggered flip-flop clocked by sys_clk)
-  Endpoint: uart_core_rx_fifo_level0_reg_4_
+  Endpoint: VexRiscv/memory_DivPlugin_accumulator_reg_0_
             (rising edge-triggered flip-flop clocked by sys_clk)
   Path Group: reg2reg
   Path Type: max
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
+  VexRiscv           1000000               saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
-  uart_core_rx_fifo_level0_reg_1_/CLK (DFFX1_HVT)         0.00       0.00 r
-  uart_core_rx_fifo_level0_reg_1_/QN (DFFX1_HVT)          0.19       0.19 r
-  U3940/Y (OR3X1_HVT)                                     0.35       0.55 r
-  U3982/Y (INVX0_HVT)                                     0.28       0.83 f
-  U3983/Y (AND2X1_HVT)                                    0.27       1.10 f
-  U3984/Y (AND2X1_HVT)                                    0.30       1.40 f
-  U3985/SO (HADDX1_HVT)                                   0.40       1.80 r
-  uart_core_rx_fifo_level0_reg_4_/D (DFFX1_HVT)           0.16       1.97 r
-  data arrival time                                                  1.97
+  VexRiscv/memory_DivPlugin_rs1_reg_31_/CLK (DFFX1_LVT)
+                                                          0.00 #     0.00 r
+  VexRiscv/memory_DivPlugin_rs1_reg_31_/QN (DFFX1_LVT)
+                                                          0.05       0.05 f
+  VexRiscv/U1459/Y (AND2X1_LVT)                           0.19       0.24 f
+  VexRiscv/U945/Y (NAND2X0_HVT)                           0.19       0.43 r
+  VexRiscv/U1743/Y (NAND3X2_LVT)                          0.17       0.61 f
+  VexRiscv/U1738/Y (NAND2X0_LVT)                          0.19       0.80 r
+  VexRiscv/U1547/Y (NAND3X2_LVT)                          0.17       0.97 f
+  VexRiscv/U1544/Y (NAND2X0_LVT)                          0.19       1.16 r
+  VexRiscv/U1371/Y (NAND3X0_LVT)                          0.20       1.36 f
+  VexRiscv/U1370/Y (AO22X1_LVT)                           0.18       1.54 f
+  VexRiscv/U1559/Y (NAND2X0_LVT)                          0.19       1.74 r
+  VexRiscv/U1850/Y (NAND3X0_LVT)                          0.18       1.92 f
+  VexRiscv/U1845/Y (NAND2X0_LVT)                          0.21       2.13 r
+  VexRiscv/U891/Y (NAND3X0_LVT)                           0.21       2.34 f
+  VexRiscv/U888/Y (AO22X1_LVT)                            0.21       2.55 f
+  VexRiscv/U923/Y (NAND2X0_LVT)                           0.15       2.69 r
+  VexRiscv/U881/Y (NAND3X0_LVT)                           0.18       2.87 f
+  VexRiscv/U1512/Y (NAND2X0_LVT)                          0.20       3.08 r
+  VexRiscv/U986/Y (NAND3X0_LVT)                           0.19       3.27 f
+  VexRiscv/U1449/Y (AO22X1_LVT)                           0.18       3.45 f
+  VexRiscv/U1238/Y (NAND2X0_LVT)                          0.20       3.64 r
+  VexRiscv/U1020/Y (NAND3X2_LVT)                          0.20       3.84 f
+  VexRiscv/U1792/Y (AO22X1_LVT)                           0.20       4.04 f
+  VexRiscv/U954/Y (NAND2X0_LVT)                           0.15       4.19 r
+  VexRiscv/U1971/Y (NAND3X2_LVT)                          0.17       4.36 f
+  VexRiscv/U1494/Y (AOI22X1_LVT)                          0.24       4.59 r
+  VexRiscv/U1493/Y (NAND2X0_LVT)                          0.20       4.79 f
+  VexRiscv/U1905/Y (NAND2X0_LVT)                          0.18       4.97 r
+  VexRiscv/U1337/Y (NAND3X0_LVT)                          0.19       5.16 f
+  VexRiscv/U8145/Y (AO21X1_LVT)                           0.17       5.33 f
+  VexRiscv/U1220/Y (NAND2X0_LVT)                          0.17       5.50 r
+  VexRiscv/U897/Y (NAND3X2_LVT)                           0.16       5.66 f
+  VexRiscv/U1327/Y (NAND2X0_LVT)                          0.19       5.86 r
+  VexRiscv/U933/Y (NAND3X2_LVT)                           0.20       6.05 f
+  VexRiscv/U912/Y (AO22X1_LVT)                            0.20       6.25 f
+  VexRiscv/U1283/Y (NAND2X0_LVT)                          0.15       6.40 r
+  VexRiscv/U1387/Y (NAND3X0_LVT)                          0.20       6.60 f
+  VexRiscv/U6468/Y (AO21X1_LVT)                           0.17       6.77 f
+  VexRiscv/U870/Y (NAND2X0_LVT)                           0.19       6.97 r
+  VexRiscv/U6674/Y (NAND3X2_LVT)                          0.17       7.14 f
+  VexRiscv/U1496/Y (NAND2X0_LVT)                          0.19       7.33 r
+  VexRiscv/U5689/Y (NAND3X0_LVT)                          0.18       7.51 f
+  VexRiscv/U1511/Y (NAND2X0_LVT)                          0.20       7.71 r
+  VexRiscv/U8103/Y (NAND3X0_LVT)                          0.18       7.89 f
+  VexRiscv/U1468/Y (NAND2X0_LVT)                          0.20       8.09 r
+  VexRiscv/U6324/Y (NAND3X2_LVT)                          0.17       8.26 f
+  VexRiscv/U1158/Y (NAND2X0_LVT)                          0.19       8.45 r
+  VexRiscv/U5439/Y (NAND3X2_LVT)                          0.20       8.65 f
+  VexRiscv/U1054/Y (AO21X1_LVT)                           0.21       8.86 f
+  VexRiscv/U5503/Y (AOI21X2_LVT)                          0.18       9.03 r
+  VexRiscv/U944/Y (XOR2X1_LVT)                            0.32       9.35 f
+  VexRiscv/U6727/Y (OR2X2_LVT)                            0.29       9.64 f
+  VexRiscv/U8357/Y (NBUFFX2_LVT)                          0.29       9.92 f
+  VexRiscv/U5735/Y (OA21X2_LVT)                           0.29      10.21 f
+  VexRiscv/U7635/Y (OAI22X1_LVT)                          0.19      10.40 r
+  VexRiscv/U6427/Y (AO22X1_LVT)                           0.18      10.58 r
+  VexRiscv/memory_DivPlugin_accumulator_reg_0_/D (DFFX2_RVT)
+                                                          0.15      10.73 r
+  data arrival time                                                 10.73
 
   clock sys_clk (rise edge)                              10.00      10.00
   clock network delay (ideal)                             0.00      10.00
   clock uncertainty                                      -0.30       9.70
-  uart_core_rx_fifo_level0_reg_4_/CLK (DFFX1_HVT)         0.00       9.70 r
+  VexRiscv/memory_DivPlugin_accumulator_reg_0_/CLK (DFFX2_RVT)
+                                                          0.00       9.70 r
+  library setup time                                     -0.03       9.67
+  data required time                                                 9.67
+  --------------------------------------------------------------------------
+  data required time                                                 9.67
+  data arrival time                                                -10.73
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -1.06
+
+
+  Startpoint: VexRiscv/decode_to_execute_RS1_reg_6_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: VexRiscv/execute_to_memory_MUL_LH_reg_31_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: reg2reg
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+  VexRiscv           1000000               saed32hvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  VexRiscv/decode_to_execute_RS1_reg_6_/CLK (DFFX2_LVT)
+                                                          0.00 #     0.00 r
+  VexRiscv/decode_to_execute_RS1_reg_6_/QN (DFFX2_LVT)
+                                                          0.06       0.06 r
+  VexRiscv/U6719/Y (IBUFFX2_LVT)                          0.23       0.29 f
+  VexRiscv/U1357/Y (OA222X1_HVT)                          0.79       1.09 f
+  VexRiscv/U1356/Y (NAND2X4_LVT)                          0.21       1.29 r
+  VexRiscv/U3582/Y (OA22X1_HVT)                           0.77       2.06 r
+  VexRiscv/U2843/Y (NAND2X0_HVT)                          0.18       2.24 f
+  VexRiscv/U2284/SO (HADDX1_HVT)                          0.39       2.63 r
+  VexRiscv/intadd_30_U11/S (FADDX1_LVT)                   0.46       3.09 f
+  VexRiscv/U780/Y (NOR2X1_HVT)                            0.29       3.38 r
+  VexRiscv/U1310/Y (OAI22X2_LVT)                          0.20       3.58 f
+  VexRiscv/U1465/Y (NAND2X0_LVT)                          0.19       3.77 r
+  VexRiscv/U831/Y (NAND3X0_LVT)                           0.20       3.97 f
+  VexRiscv/U1752/Y (NAND2X0_LVT)                          0.20       4.17 r
+  VexRiscv/U1751/Y (NAND3X2_LVT)                          0.17       4.34 f
+  VexRiscv/U2615/Y (NAND2X0_HVT)                          0.19       4.54 r
+  VexRiscv/U1928/Y (NAND3X2_LVT)                          0.17       4.71 f
+  VexRiscv/U3000/Y (NAND2X0_RVT)                          0.19       4.90 r
+  VexRiscv/U1661/Y (NAND3X0_LVT)                          0.19       5.09 f
+  VexRiscv/U987/Y (NAND2X0_LVT)                           0.20       5.29 r
+  VexRiscv/U1227/Y (NAND3X0_LVT)                          0.19       5.47 f
+  VexRiscv/U1033/Y (NAND2X0_LVT)                          0.20       5.68 r
+  VexRiscv/U2545/Y (NAND3X0_LVT)                          0.19       5.86 f
+  VexRiscv/U2953/Y (NAND2X0_HVT)                          0.24       6.10 r
+  VexRiscv/U348/Y (NAND3X1_LVT)                           0.16       6.26 f
+  VexRiscv/U3054/Y (NAND2X0_HVT)                          0.19       6.46 r
+  VexRiscv/U1313/Y (NAND3X2_LVT)                          0.17       6.63 f
+  VexRiscv/U836/Y (NOR2X1_LVT)                            0.29       6.91 r
+  VexRiscv/U855/Y (OA22X1_LVT)                            0.25       7.16 r
+  VexRiscv/U6238/Y (AO222X1_LVT)                          0.25       7.41 r
+  VexRiscv/U6202/Y (AO222X1_LVT)                          0.26       7.67 r
+  VexRiscv/U8203/Y (AO222X1_LVT)                          0.23       7.90 r
+  VexRiscv/U8198/Y (AO222X1_LVT)                          0.27       8.17 r
+  VexRiscv/U6705/Y (AO222X1_LVT)                          0.27       8.45 r
+  VexRiscv/U8191/Y (AO222X1_LVT)                          0.27       8.72 r
+  VexRiscv/U8156/Y (AO222X1_LVT)                          0.27       9.00 r
+  VexRiscv/U8207/Y (AO222X1_LVT)                          0.28       9.27 r
+  VexRiscv/U7780/Y (AO21X1_LVT)                           0.25       9.52 r
+  VexRiscv/U7764/Y (AOI22X1_LVT)                          0.24       9.76 f
+  VexRiscv/U4619/Y (NAND2X0_HVT)                          0.17       9.93 r
+  VexRiscv/U6416/Y (NAND2X0_LVT)                          0.14      10.08 f
+  VexRiscv/U7904/SO (HADDX1_LVT)                          0.31      10.39 r
+  VexRiscv/U7149/Y (AO22X1_LVT)                           0.18      10.56 r
+  VexRiscv/execute_to_memory_MUL_LH_reg_31_/D (DFFX1_LVT)
+                                                          0.15      10.71 r
+  data arrival time                                                 10.71
+
+  clock sys_clk (rise edge)                              10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -0.30       9.70
+  VexRiscv/execute_to_memory_MUL_LH_reg_31_/CLK (DFFX1_LVT)
+                                                          0.00       9.70 r
+  library setup time                                     -0.02       9.68
+  data required time                                                 9.68
+  --------------------------------------------------------------------------
+  data required time                                                 9.68
+  data arrival time                                                -10.71
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -1.04
+
+
+  Startpoint: VexRiscv/memory_DivPlugin_rs1_reg_31_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: VexRiscv/memory_DivPlugin_accumulator_reg_25_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: reg2reg
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+  VexRiscv           1000000               saed32hvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  VexRiscv/memory_DivPlugin_rs1_reg_31_/CLK (DFFX1_LVT)
+                                                          0.00 #     0.00 r
+  VexRiscv/memory_DivPlugin_rs1_reg_31_/QN (DFFX1_LVT)
+                                                          0.05       0.05 f
+  VexRiscv/U1459/Y (AND2X1_LVT)                           0.19       0.24 f
+  VexRiscv/U945/Y (NAND2X0_HVT)                           0.19       0.43 r
+  VexRiscv/U1743/Y (NAND3X2_LVT)                          0.17       0.61 f
+  VexRiscv/U1738/Y (NAND2X0_LVT)                          0.19       0.80 r
+  VexRiscv/U1547/Y (NAND3X2_LVT)                          0.17       0.97 f
+  VexRiscv/U1544/Y (NAND2X0_LVT)                          0.19       1.16 r
+  VexRiscv/U1371/Y (NAND3X0_LVT)                          0.20       1.36 f
+  VexRiscv/U1370/Y (AO22X1_LVT)                           0.18       1.54 f
+  VexRiscv/U1559/Y (NAND2X0_LVT)                          0.19       1.74 r
+  VexRiscv/U1850/Y (NAND3X0_LVT)                          0.18       1.92 f
+  VexRiscv/U1845/Y (NAND2X0_LVT)                          0.21       2.13 r
+  VexRiscv/U891/Y (NAND3X0_LVT)                           0.21       2.34 f
+  VexRiscv/U888/Y (AO22X1_LVT)                            0.21       2.55 f
+  VexRiscv/U923/Y (NAND2X0_LVT)                           0.15       2.69 r
+  VexRiscv/U881/Y (NAND3X0_LVT)                           0.18       2.87 f
+  VexRiscv/U1512/Y (NAND2X0_LVT)                          0.20       3.08 r
+  VexRiscv/U986/Y (NAND3X0_LVT)                           0.19       3.27 f
+  VexRiscv/U1449/Y (AO22X1_LVT)                           0.18       3.45 f
+  VexRiscv/U1238/Y (NAND2X0_LVT)                          0.20       3.64 r
+  VexRiscv/U1020/Y (NAND3X2_LVT)                          0.20       3.84 f
+  VexRiscv/U1792/Y (AO22X1_LVT)                           0.20       4.04 f
+  VexRiscv/U954/Y (NAND2X0_LVT)                           0.15       4.19 r
+  VexRiscv/U1971/Y (NAND3X2_LVT)                          0.17       4.36 f
+  VexRiscv/U1494/Y (AOI22X1_LVT)                          0.24       4.59 r
+  VexRiscv/U1493/Y (NAND2X0_LVT)                          0.20       4.79 f
+  VexRiscv/U1905/Y (NAND2X0_LVT)                          0.18       4.97 r
+  VexRiscv/U1337/Y (NAND3X0_LVT)                          0.19       5.16 f
+  VexRiscv/U8145/Y (AO21X1_LVT)                           0.17       5.33 f
+  VexRiscv/U1220/Y (NAND2X0_LVT)                          0.17       5.50 r
+  VexRiscv/U897/Y (NAND3X2_LVT)                           0.16       5.66 f
+  VexRiscv/U1327/Y (NAND2X0_LVT)                          0.19       5.86 r
+  VexRiscv/U933/Y (NAND3X2_LVT)                           0.20       6.05 f
+  VexRiscv/U912/Y (AO22X1_LVT)                            0.20       6.25 f
+  VexRiscv/U1283/Y (NAND2X0_LVT)                          0.15       6.40 r
+  VexRiscv/U1387/Y (NAND3X0_LVT)                          0.20       6.60 f
+  VexRiscv/U6468/Y (AO21X1_LVT)                           0.17       6.77 f
+  VexRiscv/U870/Y (NAND2X0_LVT)                           0.19       6.97 r
+  VexRiscv/U6674/Y (NAND3X2_LVT)                          0.17       7.14 f
+  VexRiscv/U1496/Y (NAND2X0_LVT)                          0.19       7.33 r
+  VexRiscv/U5689/Y (NAND3X0_LVT)                          0.18       7.51 f
+  VexRiscv/U1511/Y (NAND2X0_LVT)                          0.20       7.71 r
+  VexRiscv/U8103/Y (NAND3X0_LVT)                          0.18       7.89 f
+  VexRiscv/U1468/Y (NAND2X0_LVT)                          0.20       8.09 r
+  VexRiscv/U6324/Y (NAND3X2_LVT)                          0.17       8.26 f
+  VexRiscv/U1158/Y (NAND2X0_LVT)                          0.19       8.45 r
+  VexRiscv/U5439/Y (NAND3X2_LVT)                          0.20       8.65 f
+  VexRiscv/U1054/Y (AO21X1_LVT)                           0.21       8.86 f
+  VexRiscv/U5503/Y (AOI21X2_LVT)                          0.18       9.03 r
+  VexRiscv/U944/Y (XOR2X1_LVT)                            0.32       9.35 f
+  VexRiscv/U6727/Y (OR2X2_LVT)                            0.29       9.64 f
+  VexRiscv/U1309/Y (NBUFFX2_LVT)                          0.29       9.92 f
+  VexRiscv/U1308/Y (OA22X2_LVT)                           0.34      10.26 f
+  VexRiscv/U5394/Y (OAI22X1_HVT)                          0.24      10.50 r
+  VexRiscv/memory_DivPlugin_accumulator_reg_25_/D (DFFX1_HVT)
+                                                          0.15      10.64 r
+  data arrival time                                                 10.64
+
+  clock sys_clk (rise edge)                              10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -0.30       9.70
+  VexRiscv/memory_DivPlugin_accumulator_reg_25_/CLK (DFFX1_HVT)
+                                                          0.00       9.70 r
   library setup time                                     -0.04       9.66
   data required time                                                 9.66
   --------------------------------------------------------------------------
   data required time                                                 9.66
-  data arrival time                                                 -1.97
+  data arrival time                                                -10.64
   --------------------------------------------------------------------------
-  slack (MET)                                                        7.69
+  slack (VIOLATED)                                                  -0.98
 
 
-  Startpoint: uart_core_rx_fifo_level0_reg_1_
+  Startpoint: VexRiscv/memory_DivPlugin_rs1_reg_31_
               (rising edge-triggered flip-flop clocked by sys_clk)
-  Endpoint: uart_core_rx_fifo_level0_reg_3_
+  Endpoint: VexRiscv/memory_DivPlugin_accumulator_reg_21_
             (rising edge-triggered flip-flop clocked by sys_clk)
   Path Group: reg2reg
   Path Type: max
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
+  VexRiscv           1000000               saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
-  uart_core_rx_fifo_level0_reg_1_/CLK (DFFX1_HVT)         0.00       0.00 r
-  uart_core_rx_fifo_level0_reg_1_/QN (DFFX1_HVT)          0.19       0.19 r
-  U3940/Y (OR3X1_HVT)                                     0.35       0.55 r
-  U3982/Y (INVX0_HVT)                                     0.28       0.83 f
-  U3983/Y (AND2X1_HVT)                                    0.27       1.10 f
-  U3986/Y (INVX0_HVT)                                     0.26       1.36 r
-  U3987/Y (AO22X1_HVT)                                    0.24       1.60 r
-  uart_core_rx_fifo_level0_reg_3_/D (DFFX1_HVT)           0.16       1.77 r
-  data arrival time                                                  1.77
+  VexRiscv/memory_DivPlugin_rs1_reg_31_/CLK (DFFX1_LVT)
+                                                          0.00 #     0.00 r
+  VexRiscv/memory_DivPlugin_rs1_reg_31_/QN (DFFX1_LVT)
+                                                          0.05       0.05 f
+  VexRiscv/U1459/Y (AND2X1_LVT)                           0.19       0.24 f
+  VexRiscv/U945/Y (NAND2X0_HVT)                           0.19       0.43 r
+  VexRiscv/U1743/Y (NAND3X2_LVT)                          0.17       0.61 f
+  VexRiscv/U1738/Y (NAND2X0_LVT)                          0.19       0.80 r
+  VexRiscv/U1547/Y (NAND3X2_LVT)                          0.17       0.97 f
+  VexRiscv/U1544/Y (NAND2X0_LVT)                          0.19       1.16 r
+  VexRiscv/U1371/Y (NAND3X0_LVT)                          0.20       1.36 f
+  VexRiscv/U1370/Y (AO22X1_LVT)                           0.18       1.54 f
+  VexRiscv/U1559/Y (NAND2X0_LVT)                          0.19       1.74 r
+  VexRiscv/U1850/Y (NAND3X0_LVT)                          0.18       1.92 f
+  VexRiscv/U1845/Y (NAND2X0_LVT)                          0.21       2.13 r
+  VexRiscv/U891/Y (NAND3X0_LVT)                           0.21       2.34 f
+  VexRiscv/U888/Y (AO22X1_LVT)                            0.21       2.55 f
+  VexRiscv/U923/Y (NAND2X0_LVT)                           0.15       2.69 r
+  VexRiscv/U881/Y (NAND3X0_LVT)                           0.18       2.87 f
+  VexRiscv/U1512/Y (NAND2X0_LVT)                          0.20       3.08 r
+  VexRiscv/U986/Y (NAND3X0_LVT)                           0.19       3.27 f
+  VexRiscv/U1449/Y (AO22X1_LVT)                           0.18       3.45 f
+  VexRiscv/U1238/Y (NAND2X0_LVT)                          0.20       3.64 r
+  VexRiscv/U1020/Y (NAND3X2_LVT)                          0.20       3.84 f
+  VexRiscv/U1792/Y (AO22X1_LVT)                           0.20       4.04 f
+  VexRiscv/U954/Y (NAND2X0_LVT)                           0.15       4.19 r
+  VexRiscv/U1971/Y (NAND3X2_LVT)                          0.17       4.36 f
+  VexRiscv/U1494/Y (AOI22X1_LVT)                          0.24       4.59 r
+  VexRiscv/U1493/Y (NAND2X0_LVT)                          0.20       4.79 f
+  VexRiscv/U1905/Y (NAND2X0_LVT)                          0.18       4.97 r
+  VexRiscv/U1337/Y (NAND3X0_LVT)                          0.19       5.16 f
+  VexRiscv/U8145/Y (AO21X1_LVT)                           0.17       5.33 f
+  VexRiscv/U1220/Y (NAND2X0_LVT)                          0.17       5.50 r
+  VexRiscv/U897/Y (NAND3X2_LVT)                           0.16       5.66 f
+  VexRiscv/U1327/Y (NAND2X0_LVT)                          0.19       5.86 r
+  VexRiscv/U933/Y (NAND3X2_LVT)                           0.20       6.05 f
+  VexRiscv/U912/Y (AO22X1_LVT)                            0.20       6.25 f
+  VexRiscv/U1283/Y (NAND2X0_LVT)                          0.15       6.40 r
+  VexRiscv/U1387/Y (NAND3X0_LVT)                          0.20       6.60 f
+  VexRiscv/U6468/Y (AO21X1_LVT)                           0.17       6.77 f
+  VexRiscv/U870/Y (NAND2X0_LVT)                           0.19       6.97 r
+  VexRiscv/U6674/Y (NAND3X2_LVT)                          0.17       7.14 f
+  VexRiscv/U1496/Y (NAND2X0_LVT)                          0.19       7.33 r
+  VexRiscv/U5689/Y (NAND3X0_LVT)                          0.18       7.51 f
+  VexRiscv/U1511/Y (NAND2X0_LVT)                          0.20       7.71 r
+  VexRiscv/U8103/Y (NAND3X0_LVT)                          0.18       7.89 f
+  VexRiscv/U1468/Y (NAND2X0_LVT)                          0.20       8.09 r
+  VexRiscv/U6324/Y (NAND3X2_LVT)                          0.17       8.26 f
+  VexRiscv/U1158/Y (NAND2X0_LVT)                          0.19       8.45 r
+  VexRiscv/U5439/Y (NAND3X2_LVT)                          0.20       8.65 f
+  VexRiscv/U1054/Y (AO21X1_LVT)                           0.21       8.86 f
+  VexRiscv/U5503/Y (AOI21X2_LVT)                          0.18       9.03 r
+  VexRiscv/U944/Y (XOR2X1_LVT)                            0.32       9.35 f
+  VexRiscv/U6727/Y (OR2X2_LVT)                            0.29       9.64 f
+  VexRiscv/U8357/Y (NBUFFX2_LVT)                          0.29       9.92 f
+  VexRiscv/U2456/Y (OA22X1_RVT)                           0.35      10.27 f
+  VexRiscv/U136/Y (OAI22X1_HVT)                           0.23      10.50 r
+  VexRiscv/memory_DivPlugin_accumulator_reg_21_/D (DFFX1_RVT)
+                                                          0.15      10.65 r
+  data arrival time                                                 10.65
 
   clock sys_clk (rise edge)                              10.00      10.00
   clock network delay (ideal)                             0.00      10.00
   clock uncertainty                                      -0.30       9.70
-  uart_core_rx_fifo_level0_reg_3_/CLK (DFFX1_HVT)         0.00       9.70 r
-  library setup time                                     -0.05       9.65
-  data required time                                                 9.65
+  VexRiscv/memory_DivPlugin_accumulator_reg_21_/CLK (DFFX1_RVT)
+                                                          0.00       9.70 r
+  library setup time                                     -0.03       9.67
+  data required time                                                 9.67
   --------------------------------------------------------------------------
-  data required time                                                 9.65
-  data arrival time                                                 -1.77
+  data required time                                                 9.67
+  data arrival time                                                -10.65
   --------------------------------------------------------------------------
-  slack (MET)                                                        7.89
+  slack (VIOLATED)                                                  -0.98
 
 
-  Startpoint: uart_core_rx_fifo_level0_reg_1_
+  Startpoint: VexRiscv/decode_to_execute_RS1_reg_6_
               (rising edge-triggered flip-flop clocked by sys_clk)
-  Endpoint: uart_core_rx_fifo_level0_reg_0_
+  Endpoint: VexRiscv/execute_to_memory_MUL_LH_reg_33_
             (rising edge-triggered flip-flop clocked by sys_clk)
   Path Group: reg2reg
   Path Type: max
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
+  VexRiscv           1000000               saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
-  uart_core_rx_fifo_level0_reg_1_/CLK (DFFX1_HVT)         0.00       0.00 r
-  uart_core_rx_fifo_level0_reg_1_/QN (DFFX1_HVT)          0.19       0.19 r
-  U3926/Y (AND4X1_HVT)                                    0.30       0.50 r
-  U3925/Y (NAND2X2_HVT)                                   0.29       0.78 f
-  U3923/Y (AND2X1_HVT)                                    0.26       1.05 f
-  U3927/Y (XOR2X1_HVT)                                    0.43       1.47 r
-  uart_core_rx_fifo_level0_reg_0_/D (DFFX1_HVT)           0.16       1.64 r
-  data arrival time                                                  1.64
+  VexRiscv/decode_to_execute_RS1_reg_6_/CLK (DFFX2_LVT)
+                                                          0.00 #     0.00 r
+  VexRiscv/decode_to_execute_RS1_reg_6_/QN (DFFX2_LVT)
+                                                          0.06       0.06 r
+  VexRiscv/U6719/Y (IBUFFX2_LVT)                          0.23       0.29 f
+  VexRiscv/U1357/Y (OA222X1_HVT)                          0.79       1.09 f
+  VexRiscv/U1356/Y (NAND2X4_LVT)                          0.21       1.29 r
+  VexRiscv/U3582/Y (OA22X1_HVT)                           0.77       2.06 r
+  VexRiscv/U2843/Y (NAND2X0_HVT)                          0.18       2.24 f
+  VexRiscv/U2284/SO (HADDX1_HVT)                          0.39       2.63 r
+  VexRiscv/intadd_30_U11/S (FADDX1_LVT)                   0.46       3.09 f
+  VexRiscv/U780/Y (NOR2X1_HVT)                            0.29       3.38 r
+  VexRiscv/U1310/Y (OAI22X2_LVT)                          0.20       3.58 f
+  VexRiscv/U1465/Y (NAND2X0_LVT)                          0.19       3.77 r
+  VexRiscv/U831/Y (NAND3X0_LVT)                           0.20       3.97 f
+  VexRiscv/U1752/Y (NAND2X0_LVT)                          0.20       4.17 r
+  VexRiscv/U1751/Y (NAND3X2_LVT)                          0.17       4.34 f
+  VexRiscv/U2615/Y (NAND2X0_HVT)                          0.19       4.54 r
+  VexRiscv/U1928/Y (NAND3X2_LVT)                          0.17       4.71 f
+  VexRiscv/U3000/Y (NAND2X0_RVT)                          0.19       4.90 r
+  VexRiscv/U1661/Y (NAND3X0_LVT)                          0.19       5.09 f
+  VexRiscv/U987/Y (NAND2X0_LVT)                           0.20       5.29 r
+  VexRiscv/U1227/Y (NAND3X0_LVT)                          0.19       5.47 f
+  VexRiscv/U1033/Y (NAND2X0_LVT)                          0.20       5.68 r
+  VexRiscv/U2545/Y (NAND3X0_LVT)                          0.19       5.86 f
+  VexRiscv/U2953/Y (NAND2X0_HVT)                          0.24       6.10 r
+  VexRiscv/U348/Y (NAND3X1_LVT)                           0.16       6.26 f
+  VexRiscv/U3054/Y (NAND2X0_HVT)                          0.19       6.46 r
+  VexRiscv/U1313/Y (NAND3X2_LVT)                          0.17       6.63 f
+  VexRiscv/U836/Y (NOR2X1_LVT)                            0.29       6.91 r
+  VexRiscv/U855/Y (OA22X1_LVT)                            0.25       7.16 r
+  VexRiscv/U6238/Y (AO222X1_LVT)                          0.25       7.41 r
+  VexRiscv/U6202/Y (AO222X1_LVT)                          0.26       7.67 r
+  VexRiscv/U8203/Y (AO222X1_LVT)                          0.23       7.90 r
+  VexRiscv/U8198/Y (AO222X1_LVT)                          0.27       8.17 r
+  VexRiscv/U6705/Y (AO222X1_LVT)                          0.27       8.45 r
+  VexRiscv/U8191/Y (AO222X1_LVT)                          0.27       8.72 r
+  VexRiscv/U8156/Y (AO222X1_LVT)                          0.27       9.00 r
+  VexRiscv/U8207/Y (AO222X1_LVT)                          0.28       9.27 r
+  VexRiscv/U7780/Y (AO21X1_LVT)                           0.25       9.52 r
+  VexRiscv/U7764/Y (AOI22X1_LVT)                          0.24       9.76 f
+  VexRiscv/U2468/Y (NOR2X0_HVT)                           0.26      10.01 r
+  VexRiscv/U2467/Y (AO22X1_HVT)                           0.23      10.24 r
+  VexRiscv/U5172/Y (AO22X1_HVT)                           0.26      10.50 r
+  VexRiscv/execute_to_memory_MUL_LH_reg_33_/D (DFFX1_LVT)
+                                                          0.15      10.65 r
+  data arrival time                                                 10.65
 
   clock sys_clk (rise edge)                              10.00      10.00
   clock network delay (ideal)                             0.00      10.00
   clock uncertainty                                      -0.30       9.70
-  uart_core_rx_fifo_level0_reg_0_/CLK (DFFX1_HVT)         0.00       9.70 r
-  library setup time                                     -0.05       9.65
-  data required time                                                 9.65
+  VexRiscv/execute_to_memory_MUL_LH_reg_33_/CLK (DFFX1_LVT)
+                                                          0.00       9.70 r
+  library setup time                                     -0.02       9.68
+  data required time                                                 9.68
   --------------------------------------------------------------------------
-  data required time                                                 9.65
-  data arrival time                                                 -1.64
+  data required time                                                 9.68
+  data arrival time                                                -10.65
   --------------------------------------------------------------------------
-  slack (MET)                                                        8.01
+  slack (VIOLATED)                                                  -0.97
 
 
-  Startpoint: uart_core_rx_fifo_level0_reg_1_
+  Startpoint: VexRiscv/decode_to_execute_RS1_reg_6_
               (rising edge-triggered flip-flop clocked by sys_clk)
-  Endpoint: uart_core_rx_fifo_level0_reg_2_
+  Endpoint: VexRiscv/execute_to_memory_MUL_LH_reg_32_
             (rising edge-triggered flip-flop clocked by sys_clk)
   Path Group: reg2reg
   Path Type: max
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
+  VexRiscv           1000000               saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
-  uart_core_rx_fifo_level0_reg_1_/CLK (DFFX1_HVT)         0.00       0.00 r
-  uart_core_rx_fifo_level0_reg_1_/QN (DFFX1_HVT)          0.18       0.18 f
-  U3940/Y (OR3X1_HVT)                                     0.34       0.52 f
-  U3982/Y (INVX0_HVT)                                     0.27       0.79 r
-  U3988/Y (AO22X1_HVT)                                    0.28       1.07 r
-  uart_core_rx_fifo_level0_reg_2_/D (DFFX1_HVT)           0.16       1.23 r
-  data arrival time                                                  1.23
+  VexRiscv/decode_to_execute_RS1_reg_6_/CLK (DFFX2_LVT)
+                                                          0.00 #     0.00 r
+  VexRiscv/decode_to_execute_RS1_reg_6_/QN (DFFX2_LVT)
+                                                          0.06       0.06 r
+  VexRiscv/U6719/Y (IBUFFX2_LVT)                          0.23       0.29 f
+  VexRiscv/U1357/Y (OA222X1_HVT)                          0.79       1.09 f
+  VexRiscv/U1356/Y (NAND2X4_LVT)                          0.21       1.29 r
+  VexRiscv/U3582/Y (OA22X1_HVT)                           0.77       2.06 r
+  VexRiscv/U2843/Y (NAND2X0_HVT)                          0.18       2.24 f
+  VexRiscv/U2284/SO (HADDX1_HVT)                          0.39       2.63 r
+  VexRiscv/intadd_30_U11/S (FADDX1_LVT)                   0.46       3.09 f
+  VexRiscv/U780/Y (NOR2X1_HVT)                            0.29       3.38 r
+  VexRiscv/U1310/Y (OAI22X2_LVT)                          0.20       3.58 f
+  VexRiscv/U1465/Y (NAND2X0_LVT)                          0.19       3.77 r
+  VexRiscv/U831/Y (NAND3X0_LVT)                           0.20       3.97 f
+  VexRiscv/U1752/Y (NAND2X0_LVT)                          0.20       4.17 r
+  VexRiscv/U1751/Y (NAND3X2_LVT)                          0.17       4.34 f
+  VexRiscv/U2615/Y (NAND2X0_HVT)                          0.19       4.54 r
+  VexRiscv/U1928/Y (NAND3X2_LVT)                          0.17       4.71 f
+  VexRiscv/U3000/Y (NAND2X0_RVT)                          0.19       4.90 r
+  VexRiscv/U1661/Y (NAND3X0_LVT)                          0.19       5.09 f
+  VexRiscv/U987/Y (NAND2X0_LVT)                           0.20       5.29 r
+  VexRiscv/U1227/Y (NAND3X0_LVT)                          0.19       5.47 f
+  VexRiscv/U1033/Y (NAND2X0_LVT)                          0.20       5.68 r
+  VexRiscv/U2545/Y (NAND3X0_LVT)                          0.19       5.86 f
+  VexRiscv/U2953/Y (NAND2X0_HVT)                          0.24       6.10 r
+  VexRiscv/U348/Y (NAND3X1_LVT)                           0.16       6.26 f
+  VexRiscv/U3054/Y (NAND2X0_HVT)                          0.19       6.46 r
+  VexRiscv/U1313/Y (NAND3X2_LVT)                          0.17       6.63 f
+  VexRiscv/U836/Y (NOR2X1_LVT)                            0.29       6.91 r
+  VexRiscv/U855/Y (OA22X1_LVT)                            0.25       7.16 r
+  VexRiscv/U6238/Y (AO222X1_LVT)                          0.25       7.41 r
+  VexRiscv/U6202/Y (AO222X1_LVT)                          0.26       7.67 r
+  VexRiscv/U8203/Y (AO222X1_LVT)                          0.23       7.90 r
+  VexRiscv/U8198/Y (AO222X1_LVT)                          0.27       8.17 r
+  VexRiscv/U6705/Y (AO222X1_LVT)                          0.27       8.45 r
+  VexRiscv/U8191/Y (AO222X1_LVT)                          0.27       8.72 r
+  VexRiscv/U8156/Y (AO222X1_LVT)                          0.27       9.00 r
+  VexRiscv/U8207/Y (AO222X1_LVT)                          0.28       9.27 r
+  VexRiscv/U7780/Y (AO21X1_LVT)                           0.25       9.52 r
+  VexRiscv/U7764/Y (AOI22X1_LVT)                          0.24       9.76 f
+  VexRiscv/U2468/Y (NOR2X0_HVT)                           0.26      10.01 r
+  VexRiscv/U2467/Y (AO22X1_HVT)                           0.23      10.24 r
+  VexRiscv/U2463/Y (AO22X1_HVT)                           0.26      10.50 r
+  VexRiscv/execute_to_memory_MUL_LH_reg_32_/D (DFFX1_LVT)
+                                                          0.15      10.65 r
+  data arrival time                                                 10.65
 
   clock sys_clk (rise edge)                              10.00      10.00
   clock network delay (ideal)                             0.00      10.00
   clock uncertainty                                      -0.30       9.70
-  uart_core_rx_fifo_level0_reg_2_/CLK (DFFX1_HVT)         0.00       9.70 r
-  library setup time                                     -0.05       9.65
-  data required time                                                 9.65
+  VexRiscv/execute_to_memory_MUL_LH_reg_32_/CLK (DFFX1_LVT)
+                                                          0.00       9.70 r
+  library setup time                                     -0.02       9.68
+  data required time                                                 9.68
   --------------------------------------------------------------------------
-  data required time                                                 9.65
-  data arrival time                                                 -1.23
+  data required time                                                 9.68
+  data arrival time                                                -10.65
   --------------------------------------------------------------------------
-  slack (MET)                                                        8.42
+  slack (VIOLATED)                                                  -0.97
 
 
-  Startpoint: uart_core_rx_fifo_level0_reg_0_
+  Startpoint: VexRiscv/memory_DivPlugin_rs1_reg_31_
               (rising edge-triggered flip-flop clocked by sys_clk)
-  Endpoint: uart_core_rx_fifo_level0_reg_1_
+  Endpoint: VexRiscv/memory_DivPlugin_accumulator_reg_2_
             (rising edge-triggered flip-flop clocked by sys_clk)
   Path Group: reg2reg
   Path Type: max
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
+  VexRiscv           1000000               saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
-  uart_core_rx_fifo_level0_reg_0_/CLK (DFFX1_HVT)         0.00       0.00 r
-  uart_core_rx_fifo_level0_reg_0_/Q (DFFX1_HVT)           0.21       0.21 r
-  U3937/Y (NAND2X0_HVT)                                   0.24       0.44 f
-  U3938/Y (NAND2X0_HVT)                                   0.17       0.62 r
-  U3941/Y (AND2X1_HVT)                                    0.23       0.85 r
-  uart_core_rx_fifo_level0_reg_1_/D (DFFX1_HVT)           0.16       1.01 r
-  data arrival time                                                  1.01
+  VexRiscv/memory_DivPlugin_rs1_reg_31_/CLK (DFFX1_LVT)
+                                                          0.00 #     0.00 r
+  VexRiscv/memory_DivPlugin_rs1_reg_31_/QN (DFFX1_LVT)
+                                                          0.06       0.06 r
+  VexRiscv/U1459/Y (AND2X1_LVT)                           0.19       0.25 r
+  VexRiscv/U945/Y (NAND2X0_HVT)                           0.21       0.46 f
+  VexRiscv/U1743/Y (NAND3X2_LVT)                          0.19       0.64 r
+  VexRiscv/U1738/Y (NAND2X0_LVT)                          0.19       0.83 f
+  VexRiscv/U1547/Y (NAND3X2_LVT)                          0.18       1.01 r
+  VexRiscv/U1544/Y (NAND2X0_LVT)                          0.19       1.20 f
+  VexRiscv/U1371/Y (NAND3X0_LVT)                          0.20       1.40 r
+  VexRiscv/U1370/Y (AO22X1_LVT)                           0.18       1.58 r
+  VexRiscv/U1559/Y (NAND2X0_LVT)                          0.19       1.77 f
+  VexRiscv/U1850/Y (NAND3X0_LVT)                          0.18       1.95 r
+  VexRiscv/U1845/Y (NAND2X0_LVT)                          0.19       2.14 f
+  VexRiscv/U891/Y (NAND3X0_LVT)                           0.21       2.35 r
+  VexRiscv/U888/Y (AO22X1_LVT)                            0.21       2.56 r
+  VexRiscv/U923/Y (NAND2X0_LVT)                           0.14       2.70 f
+  VexRiscv/U881/Y (NAND3X0_LVT)                           0.17       2.87 r
+  VexRiscv/U1512/Y (NAND2X0_LVT)                          0.19       3.06 f
+  VexRiscv/U986/Y (NAND3X0_LVT)                           0.19       3.26 r
+  VexRiscv/U1449/Y (AO22X1_LVT)                           0.18       3.44 r
+  VexRiscv/U1238/Y (NAND2X0_LVT)                          0.19       3.63 f
+  VexRiscv/U1020/Y (NAND3X2_LVT)                          0.21       3.84 r
+  VexRiscv/U1792/Y (AO22X1_LVT)                           0.21       4.04 r
+  VexRiscv/U954/Y (NAND2X0_LVT)                           0.14       4.19 f
+  VexRiscv/U1971/Y (NAND3X2_LVT)                          0.18       4.36 r
+  VexRiscv/U1494/Y (AOI22X1_LVT)                          0.24       4.60 f
+  VexRiscv/U1493/Y (NAND2X0_LVT)                          0.20       4.80 r
+  VexRiscv/U1905/Y (NAND2X0_LVT)                          0.17       4.97 f
+  VexRiscv/U1337/Y (NAND3X0_LVT)                          0.19       5.16 r
+  VexRiscv/U8145/Y (AO21X1_LVT)                           0.17       5.33 r
+  VexRiscv/U1220/Y (NAND2X0_LVT)                          0.17       5.50 f
+  VexRiscv/U897/Y (NAND3X2_LVT)                           0.17       5.67 r
+  VexRiscv/U1327/Y (NAND2X0_LVT)                          0.19       5.86 f
+  VexRiscv/U933/Y (NAND3X2_LVT)                           0.21       6.07 r
+  VexRiscv/U912/Y (AO22X1_LVT)                            0.21       6.27 r
+  VexRiscv/U1283/Y (NAND2X0_LVT)                          0.15       6.42 f
+  VexRiscv/U1387/Y (NAND3X0_LVT)                          0.20       6.62 r
+  VexRiscv/U6468/Y (AO21X1_LVT)                           0.17       6.79 r
+  VexRiscv/U870/Y (NAND2X0_LVT)                           0.19       6.98 f
+  VexRiscv/U6674/Y (NAND3X2_LVT)                          0.18       7.16 r
+  VexRiscv/U1496/Y (NAND2X0_LVT)                          0.19       7.35 f
+  VexRiscv/U5689/Y (NAND3X0_LVT)                          0.17       7.52 r
+  VexRiscv/U1511/Y (NAND2X0_LVT)                          0.19       7.71 f
+  VexRiscv/U8103/Y (NAND3X0_LVT)                          0.17       7.88 r
+  VexRiscv/U1468/Y (NAND2X0_LVT)                          0.19       8.07 f
+  VexRiscv/U6324/Y (NAND3X2_LVT)                          0.18       8.25 r
+  VexRiscv/U1158/Y (NAND2X0_LVT)                          0.19       8.44 f
+  VexRiscv/U5439/Y (NAND3X2_LVT)                          0.21       8.64 r
+  VexRiscv/U1054/Y (AO21X1_LVT)                           0.21       8.85 r
+  VexRiscv/U5503/Y (AOI21X2_LVT)                          0.18       9.03 f
+  VexRiscv/U944/Y (XOR2X1_LVT)                            0.31       9.34 r
+  VexRiscv/U6727/Y (OR2X2_LVT)                            0.29       9.63 r
+  VexRiscv/U1309/Y (NBUFFX2_LVT)                          0.29       9.92 r
+  VexRiscv/U1305/Y (OA22X1_LVT)                           0.34      10.26 r
+  VexRiscv/U5289/Y (OAI22X1_HVT)                          0.24      10.51 f
+  VexRiscv/memory_DivPlugin_accumulator_reg_2_/D (DFFX2_LVT)
+                                                          0.15      10.65 f
+  data arrival time                                                 10.65
 
   clock sys_clk (rise edge)                              10.00      10.00
   clock network delay (ideal)                             0.00      10.00
   clock uncertainty                                      -0.30       9.70
-  uart_core_rx_fifo_level0_reg_1_/CLK (DFFX1_HVT)         0.00       9.70 r
+  VexRiscv/memory_DivPlugin_accumulator_reg_2_/CLK (DFFX2_LVT)
+                                                          0.00       9.70 r
+  library setup time                                     -0.02       9.68
+  data required time                                                 9.68
+  --------------------------------------------------------------------------
+  data required time                                                 9.68
+  data arrival time                                                -10.65
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.97
+
+
+  Startpoint: VexRiscv/memory_DivPlugin_rs1_reg_31_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: VexRiscv/memory_DivPlugin_accumulator_reg_13_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: reg2reg
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+  VexRiscv           1000000               saed32hvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  VexRiscv/memory_DivPlugin_rs1_reg_31_/CLK (DFFX1_LVT)
+                                                          0.00 #     0.00 r
+  VexRiscv/memory_DivPlugin_rs1_reg_31_/QN (DFFX1_LVT)
+                                                          0.05       0.05 f
+  VexRiscv/U1459/Y (AND2X1_LVT)                           0.19       0.24 f
+  VexRiscv/U945/Y (NAND2X0_HVT)                           0.19       0.43 r
+  VexRiscv/U1743/Y (NAND3X2_LVT)                          0.17       0.61 f
+  VexRiscv/U1738/Y (NAND2X0_LVT)                          0.19       0.80 r
+  VexRiscv/U1547/Y (NAND3X2_LVT)                          0.17       0.97 f
+  VexRiscv/U1544/Y (NAND2X0_LVT)                          0.19       1.16 r
+  VexRiscv/U1371/Y (NAND3X0_LVT)                          0.20       1.36 f
+  VexRiscv/U1370/Y (AO22X1_LVT)                           0.18       1.54 f
+  VexRiscv/U1559/Y (NAND2X0_LVT)                          0.19       1.74 r
+  VexRiscv/U1850/Y (NAND3X0_LVT)                          0.18       1.92 f
+  VexRiscv/U1845/Y (NAND2X0_LVT)                          0.21       2.13 r
+  VexRiscv/U891/Y (NAND3X0_LVT)                           0.21       2.34 f
+  VexRiscv/U888/Y (AO22X1_LVT)                            0.21       2.55 f
+  VexRiscv/U923/Y (NAND2X0_LVT)                           0.15       2.69 r
+  VexRiscv/U881/Y (NAND3X0_LVT)                           0.18       2.87 f
+  VexRiscv/U1512/Y (NAND2X0_LVT)                          0.20       3.08 r
+  VexRiscv/U986/Y (NAND3X0_LVT)                           0.19       3.27 f
+  VexRiscv/U1449/Y (AO22X1_LVT)                           0.18       3.45 f
+  VexRiscv/U1238/Y (NAND2X0_LVT)                          0.20       3.64 r
+  VexRiscv/U1020/Y (NAND3X2_LVT)                          0.20       3.84 f
+  VexRiscv/U1792/Y (AO22X1_LVT)                           0.20       4.04 f
+  VexRiscv/U954/Y (NAND2X0_LVT)                           0.15       4.19 r
+  VexRiscv/U1971/Y (NAND3X2_LVT)                          0.17       4.36 f
+  VexRiscv/U1494/Y (AOI22X1_LVT)                          0.24       4.59 r
+  VexRiscv/U1493/Y (NAND2X0_LVT)                          0.20       4.79 f
+  VexRiscv/U1905/Y (NAND2X0_LVT)                          0.18       4.97 r
+  VexRiscv/U1337/Y (NAND3X0_LVT)                          0.19       5.16 f
+  VexRiscv/U8145/Y (AO21X1_LVT)                           0.17       5.33 f
+  VexRiscv/U1220/Y (NAND2X0_LVT)                          0.17       5.50 r
+  VexRiscv/U897/Y (NAND3X2_LVT)                           0.16       5.66 f
+  VexRiscv/U1327/Y (NAND2X0_LVT)                          0.19       5.86 r
+  VexRiscv/U933/Y (NAND3X2_LVT)                           0.20       6.05 f
+  VexRiscv/U912/Y (AO22X1_LVT)                            0.20       6.25 f
+  VexRiscv/U1283/Y (NAND2X0_LVT)                          0.15       6.40 r
+  VexRiscv/U1387/Y (NAND3X0_LVT)                          0.20       6.60 f
+  VexRiscv/U6468/Y (AO21X1_LVT)                           0.17       6.77 f
+  VexRiscv/U870/Y (NAND2X0_LVT)                           0.19       6.97 r
+  VexRiscv/U6674/Y (NAND3X2_LVT)                          0.17       7.14 f
+  VexRiscv/U1496/Y (NAND2X0_LVT)                          0.19       7.33 r
+  VexRiscv/U5689/Y (NAND3X0_LVT)                          0.18       7.51 f
+  VexRiscv/U1511/Y (NAND2X0_LVT)                          0.20       7.71 r
+  VexRiscv/U8103/Y (NAND3X0_LVT)                          0.18       7.89 f
+  VexRiscv/U1468/Y (NAND2X0_LVT)                          0.20       8.09 r
+  VexRiscv/U6324/Y (NAND3X2_LVT)                          0.17       8.26 f
+  VexRiscv/U1158/Y (NAND2X0_LVT)                          0.19       8.45 r
+  VexRiscv/U5439/Y (NAND3X2_LVT)                          0.20       8.65 f
+  VexRiscv/U1054/Y (AO21X1_LVT)                           0.21       8.86 f
+  VexRiscv/U5503/Y (AOI21X2_LVT)                          0.18       9.03 r
+  VexRiscv/U944/Y (XOR2X1_LVT)                            0.32       9.35 f
+  VexRiscv/U6727/Y (OR2X2_LVT)                            0.29       9.64 f
+  VexRiscv/U1309/Y (NBUFFX2_LVT)                          0.29       9.92 f
+  VexRiscv/U1306/Y (OAI22X1_LVT)                          0.38      10.30 r
+  VexRiscv/U765/Y (AO22X1_LVT)                            0.18      10.48 r
+  VexRiscv/memory_DivPlugin_accumulator_reg_13_/D (DFFX1_HVT)
+                                                          0.15      10.63 r
+  data arrival time                                                 10.63
+
+  clock sys_clk (rise edge)                              10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -0.30       9.70
+  VexRiscv/memory_DivPlugin_accumulator_reg_13_/CLK (DFFX1_HVT)
+                                                          0.00       9.70 r
   library setup time                                     -0.04       9.66
   data required time                                                 9.66
   --------------------------------------------------------------------------
   data required time                                                 9.66
-  data arrival time                                                 -1.01
+  data arrival time                                                -10.63
   --------------------------------------------------------------------------
-  slack (MET)                                                        8.64
+  slack (VIOLATED)                                                  -0.97
 
 
-  Startpoint: u_boot_rom/wr_sync_reg_1_
+  Startpoint: VexRiscv/memory_DivPlugin_rs1_reg_31_
               (rising edge-triggered flip-flop clocked by sys_clk)
-  Endpoint: u_boot_rom/wr_sync_reg_2_
+  Endpoint: VexRiscv/memory_DivPlugin_accumulator_reg_23_
             (rising edge-triggered flip-flop clocked by sys_clk)
   Path Group: reg2reg
   Path Type: max
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
+  VexRiscv           1000000               saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
-  u_boot_rom/wr_sync_reg_1_/CLK (DFFX1_HVT)               0.00       0.00 r
-  u_boot_rom/wr_sync_reg_1_/Q (DFFX1_HVT)                 0.20       0.20 r
-  u_boot_rom/wr_sync_reg_2_/D (DFFX1_HVT)                 0.18       0.38 r
-  data arrival time                                                  0.38
+  VexRiscv/memory_DivPlugin_rs1_reg_31_/CLK (DFFX1_LVT)
+                                                          0.00 #     0.00 r
+  VexRiscv/memory_DivPlugin_rs1_reg_31_/QN (DFFX1_LVT)
+                                                          0.05       0.05 f
+  VexRiscv/U1459/Y (AND2X1_LVT)                           0.19       0.24 f
+  VexRiscv/U945/Y (NAND2X0_HVT)                           0.19       0.43 r
+  VexRiscv/U1743/Y (NAND3X2_LVT)                          0.17       0.61 f
+  VexRiscv/U1738/Y (NAND2X0_LVT)                          0.19       0.80 r
+  VexRiscv/U1547/Y (NAND3X2_LVT)                          0.17       0.97 f
+  VexRiscv/U1544/Y (NAND2X0_LVT)                          0.19       1.16 r
+  VexRiscv/U1371/Y (NAND3X0_LVT)                          0.20       1.36 f
+  VexRiscv/U1370/Y (AO22X1_LVT)                           0.18       1.54 f
+  VexRiscv/U1559/Y (NAND2X0_LVT)                          0.19       1.74 r
+  VexRiscv/U1850/Y (NAND3X0_LVT)                          0.18       1.92 f
+  VexRiscv/U1845/Y (NAND2X0_LVT)                          0.21       2.13 r
+  VexRiscv/U891/Y (NAND3X0_LVT)                           0.21       2.34 f
+  VexRiscv/U888/Y (AO22X1_LVT)                            0.21       2.55 f
+  VexRiscv/U923/Y (NAND2X0_LVT)                           0.15       2.69 r
+  VexRiscv/U881/Y (NAND3X0_LVT)                           0.18       2.87 f
+  VexRiscv/U1512/Y (NAND2X0_LVT)                          0.20       3.08 r
+  VexRiscv/U986/Y (NAND3X0_LVT)                           0.19       3.27 f
+  VexRiscv/U1449/Y (AO22X1_LVT)                           0.18       3.45 f
+  VexRiscv/U1238/Y (NAND2X0_LVT)                          0.20       3.64 r
+  VexRiscv/U1020/Y (NAND3X2_LVT)                          0.20       3.84 f
+  VexRiscv/U1792/Y (AO22X1_LVT)                           0.20       4.04 f
+  VexRiscv/U954/Y (NAND2X0_LVT)                           0.15       4.19 r
+  VexRiscv/U1971/Y (NAND3X2_LVT)                          0.17       4.36 f
+  VexRiscv/U1494/Y (AOI22X1_LVT)                          0.24       4.59 r
+  VexRiscv/U1493/Y (NAND2X0_LVT)                          0.20       4.79 f
+  VexRiscv/U1905/Y (NAND2X0_LVT)                          0.18       4.97 r
+  VexRiscv/U1337/Y (NAND3X0_LVT)                          0.19       5.16 f
+  VexRiscv/U8145/Y (AO21X1_LVT)                           0.17       5.33 f
+  VexRiscv/U1220/Y (NAND2X0_LVT)                          0.17       5.50 r
+  VexRiscv/U897/Y (NAND3X2_LVT)                           0.16       5.66 f
+  VexRiscv/U1327/Y (NAND2X0_LVT)                          0.19       5.86 r
+  VexRiscv/U933/Y (NAND3X2_LVT)                           0.20       6.05 f
+  VexRiscv/U912/Y (AO22X1_LVT)                            0.20       6.25 f
+  VexRiscv/U1283/Y (NAND2X0_LVT)                          0.15       6.40 r
+  VexRiscv/U1387/Y (NAND3X0_LVT)                          0.20       6.60 f
+  VexRiscv/U6468/Y (AO21X1_LVT)                           0.17       6.77 f
+  VexRiscv/U870/Y (NAND2X0_LVT)                           0.19       6.97 r
+  VexRiscv/U6674/Y (NAND3X2_LVT)                          0.17       7.14 f
+  VexRiscv/U1496/Y (NAND2X0_LVT)                          0.19       7.33 r
+  VexRiscv/U5689/Y (NAND3X0_LVT)                          0.18       7.51 f
+  VexRiscv/U1511/Y (NAND2X0_LVT)                          0.20       7.71 r
+  VexRiscv/U8103/Y (NAND3X0_LVT)                          0.18       7.89 f
+  VexRiscv/U1468/Y (NAND2X0_LVT)                          0.20       8.09 r
+  VexRiscv/U6324/Y (NAND3X2_LVT)                          0.17       8.26 f
+  VexRiscv/U1158/Y (NAND2X0_LVT)                          0.19       8.45 r
+  VexRiscv/U5439/Y (NAND3X2_LVT)                          0.20       8.65 f
+  VexRiscv/U1054/Y (AO21X1_LVT)                           0.21       8.86 f
+  VexRiscv/U5503/Y (AOI21X2_LVT)                          0.18       9.03 r
+  VexRiscv/U944/Y (XOR2X1_LVT)                            0.32       9.35 f
+  VexRiscv/U6727/Y (OR2X2_LVT)                            0.29       9.64 f
+  VexRiscv/U1309/Y (NBUFFX2_LVT)                          0.29       9.92 f
+  VexRiscv/U827/Y (OAI22X1_LVT)                           0.38      10.30 r
+  VexRiscv/U826/Y (AO22X1_LVT)                            0.18      10.48 r
+  VexRiscv/memory_DivPlugin_accumulator_reg_23_/D (DFFX1_HVT)
+                                                          0.15      10.62 r
+  data arrival time                                                 10.62
 
   clock sys_clk (rise edge)                              10.00      10.00
   clock network delay (ideal)                             0.00      10.00
   clock uncertainty                                      -0.30       9.70
-  u_boot_rom/wr_sync_reg_2_/CLK (DFFX1_HVT)               0.00       9.70 r
+  VexRiscv/memory_DivPlugin_accumulator_reg_23_/CLK (DFFX1_HVT)
+                                                          0.00       9.70 r
   library setup time                                     -0.04       9.66
   data required time                                                 9.66
   --------------------------------------------------------------------------
   data required time                                                 9.66
-  data arrival time                                                 -0.38
+  data arrival time                                                -10.62
   --------------------------------------------------------------------------
-  slack (MET)                                                        9.28
+  slack (VIOLATED)                                                  -0.97
 
 
-  Startpoint: u_boot_rom/wr_sync_reg_0_
+  Startpoint: VexRiscv/memory_DivPlugin_rs1_reg_31_
               (rising edge-triggered flip-flop clocked by sys_clk)
-  Endpoint: u_boot_rom/wr_sync_reg_1_
+  Endpoint: VexRiscv/memory_DivPlugin_accumulator_reg_8_
             (rising edge-triggered flip-flop clocked by sys_clk)
   Path Group: reg2reg
   Path Type: max
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
+  VexRiscv           1000000               saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
-  u_boot_rom/wr_sync_reg_0_/CLK (DFFX1_HVT)               0.00       0.00 r
-  u_boot_rom/wr_sync_reg_0_/Q (DFFX1_HVT)                 0.20       0.20 r
-  u_boot_rom/wr_sync_reg_1_/D (DFFX1_HVT)                 0.15       0.35 r
-  data arrival time                                                  0.35
+  VexRiscv/memory_DivPlugin_rs1_reg_31_/CLK (DFFX1_LVT)
+                                                          0.00 #     0.00 r
+  VexRiscv/memory_DivPlugin_rs1_reg_31_/QN (DFFX1_LVT)
+                                                          0.05       0.05 f
+  VexRiscv/U1459/Y (AND2X1_LVT)                           0.19       0.24 f
+  VexRiscv/U945/Y (NAND2X0_HVT)                           0.19       0.43 r
+  VexRiscv/U1743/Y (NAND3X2_LVT)                          0.17       0.61 f
+  VexRiscv/U1738/Y (NAND2X0_LVT)                          0.19       0.80 r
+  VexRiscv/U1547/Y (NAND3X2_LVT)                          0.17       0.97 f
+  VexRiscv/U1544/Y (NAND2X0_LVT)                          0.19       1.16 r
+  VexRiscv/U1371/Y (NAND3X0_LVT)                          0.20       1.36 f
+  VexRiscv/U1370/Y (AO22X1_LVT)                           0.18       1.54 f
+  VexRiscv/U1559/Y (NAND2X0_LVT)                          0.19       1.74 r
+  VexRiscv/U1850/Y (NAND3X0_LVT)                          0.18       1.92 f
+  VexRiscv/U1845/Y (NAND2X0_LVT)                          0.21       2.13 r
+  VexRiscv/U891/Y (NAND3X0_LVT)                           0.21       2.34 f
+  VexRiscv/U888/Y (AO22X1_LVT)                            0.21       2.55 f
+  VexRiscv/U923/Y (NAND2X0_LVT)                           0.15       2.69 r
+  VexRiscv/U881/Y (NAND3X0_LVT)                           0.18       2.87 f
+  VexRiscv/U1512/Y (NAND2X0_LVT)                          0.20       3.08 r
+  VexRiscv/U986/Y (NAND3X0_LVT)                           0.19       3.27 f
+  VexRiscv/U1449/Y (AO22X1_LVT)                           0.18       3.45 f
+  VexRiscv/U1238/Y (NAND2X0_LVT)                          0.20       3.64 r
+  VexRiscv/U1020/Y (NAND3X2_LVT)                          0.20       3.84 f
+  VexRiscv/U1792/Y (AO22X1_LVT)                           0.20       4.04 f
+  VexRiscv/U954/Y (NAND2X0_LVT)                           0.15       4.19 r
+  VexRiscv/U1971/Y (NAND3X2_LVT)                          0.17       4.36 f
+  VexRiscv/U1494/Y (AOI22X1_LVT)                          0.24       4.59 r
+  VexRiscv/U1493/Y (NAND2X0_LVT)                          0.20       4.79 f
+  VexRiscv/U1905/Y (NAND2X0_LVT)                          0.18       4.97 r
+  VexRiscv/U1337/Y (NAND3X0_LVT)                          0.19       5.16 f
+  VexRiscv/U8145/Y (AO21X1_LVT)                           0.17       5.33 f
+  VexRiscv/U1220/Y (NAND2X0_LVT)                          0.17       5.50 r
+  VexRiscv/U897/Y (NAND3X2_LVT)                           0.16       5.66 f
+  VexRiscv/U1327/Y (NAND2X0_LVT)                          0.19       5.86 r
+  VexRiscv/U933/Y (NAND3X2_LVT)                           0.20       6.05 f
+  VexRiscv/U912/Y (AO22X1_LVT)                            0.20       6.25 f
+  VexRiscv/U1283/Y (NAND2X0_LVT)                          0.15       6.40 r
+  VexRiscv/U1387/Y (NAND3X0_LVT)                          0.20       6.60 f
+  VexRiscv/U6468/Y (AO21X1_LVT)                           0.17       6.77 f
+  VexRiscv/U870/Y (NAND2X0_LVT)                           0.19       6.97 r
+  VexRiscv/U6674/Y (NAND3X2_LVT)                          0.17       7.14 f
+  VexRiscv/U1496/Y (NAND2X0_LVT)                          0.19       7.33 r
+  VexRiscv/U5689/Y (NAND3X0_LVT)                          0.18       7.51 f
+  VexRiscv/U1511/Y (NAND2X0_LVT)                          0.20       7.71 r
+  VexRiscv/U8103/Y (NAND3X0_LVT)                          0.18       7.89 f
+  VexRiscv/U1468/Y (NAND2X0_LVT)                          0.20       8.09 r
+  VexRiscv/U6324/Y (NAND3X2_LVT)                          0.17       8.26 f
+  VexRiscv/U1158/Y (NAND2X0_LVT)                          0.19       8.45 r
+  VexRiscv/U5439/Y (NAND3X2_LVT)                          0.20       8.65 f
+  VexRiscv/U1054/Y (AO21X1_LVT)                           0.21       8.86 f
+  VexRiscv/U5503/Y (AOI21X2_LVT)                          0.18       9.03 r
+  VexRiscv/U944/Y (XOR2X1_LVT)                            0.32       9.35 f
+  VexRiscv/U6727/Y (OR2X2_LVT)                            0.29       9.64 f
+  VexRiscv/U8357/Y (NBUFFX2_LVT)                          0.29       9.92 f
+  VexRiscv/U829/Y (OAI22X1_LVT)                           0.38      10.30 r
+  VexRiscv/U828/Y (AO22X1_LVT)                            0.18      10.48 r
+  VexRiscv/memory_DivPlugin_accumulator_reg_8_/D (DFFX1_HVT)
+                                                          0.15      10.62 r
+  data arrival time                                                 10.62
 
   clock sys_clk (rise edge)                              10.00      10.00
   clock network delay (ideal)                             0.00      10.00
   clock uncertainty                                      -0.30       9.70
-  u_boot_rom/wr_sync_reg_1_/CLK (DFFX1_HVT)               0.00       9.70 r
+  VexRiscv/memory_DivPlugin_accumulator_reg_8_/CLK (DFFX1_HVT)
+                                                          0.00       9.70 r
   library setup time                                     -0.04       9.66
   data required time                                                 9.66
   --------------------------------------------------------------------------
   data required time                                                 9.66
-  data arrival time                                                 -0.35
+  data arrival time                                                -10.62
   --------------------------------------------------------------------------
-  slack (MET)                                                        9.31
+  slack (VIOLATED)                                                  -0.97
 
 
-  Startpoint: u_boot_rom/tap_state_reg_3_
-              (rising edge-triggered flip-flop clocked by jtag_tck)
-  Endpoint: u_boot_rom/dr_shift_reg_0_
-            (rising edge-triggered flip-flop clocked by jtag_tck)
-  Path Group: reg2reg
-  Path Type: max
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
-
-  Point                                                   Incr       Path
-  --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  u_boot_rom/tap_state_reg_3_/CLK (DFFX1_HVT)             0.00       0.00 r
-  u_boot_rom/tap_state_reg_3_/QN (DFFX1_HVT)              0.14       0.14 r
-  u_boot_rom/U3/Y (AND3X1_HVT)                            0.38       0.52 r
-  u_boot_rom/U4/Y (INVX0_HVT)                             0.28       0.80 f
-  u_boot_rom/U95/Y (NOR2X0_HVT)                           0.33       1.12 r
-  u_boot_rom/U96/Y (NBUFFX2_HVT)                          0.92       2.05 r
-  u_boot_rom/U97/Y (AO22X1_HVT)                           1.57       3.61 r
-  u_boot_rom/dr_shift_reg_0_/D (DFFX1_HVT)                0.15       3.76 r
-  data arrival time                                                  3.76
-
-  clock jtag_tck (rise edge)                            100.00     100.00
-  clock network delay (ideal)                             0.00     100.00
-  clock uncertainty                                      -0.50      99.50
-  u_boot_rom/dr_shift_reg_0_/CLK (DFFX1_HVT)              0.00      99.50 r
-  library setup time                                     -0.07      99.43
-  data required time                                                99.43
-  --------------------------------------------------------------------------
-  data required time                                                99.43
-  data arrival time                                                 -3.76
-  --------------------------------------------------------------------------
-  slack (MET)                                                       95.67
-
-
-  Startpoint: u_boot_rom/tap_state_reg_3_
-              (rising edge-triggered flip-flop clocked by jtag_tck)
-  Endpoint: u_boot_rom/dr_shift_reg_2_
-            (rising edge-triggered flip-flop clocked by jtag_tck)
-  Path Group: reg2reg
-  Path Type: max
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
-
-  Point                                                   Incr       Path
-  --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  u_boot_rom/tap_state_reg_3_/CLK (DFFX1_HVT)             0.00       0.00 r
-  u_boot_rom/tap_state_reg_3_/QN (DFFX1_HVT)              0.14       0.14 r
-  u_boot_rom/U3/Y (AND3X1_HVT)                            0.38       0.52 r
-  u_boot_rom/U4/Y (INVX0_HVT)                             0.28       0.80 f
-  u_boot_rom/U95/Y (NOR2X0_HVT)                           0.33       1.12 r
-  u_boot_rom/U96/Y (NBUFFX2_HVT)                          0.92       2.05 r
-  u_boot_rom/U103/Y (AO22X1_HVT)                          1.48       3.53 r
-  u_boot_rom/dr_shift_reg_2_/D (DFFX1_HVT)                0.15       3.68 r
-  data arrival time                                                  3.68
-
-  clock jtag_tck (rise edge)                            100.00     100.00
-  clock network delay (ideal)                             0.00     100.00
-  clock uncertainty                                      -0.50      99.50
-  u_boot_rom/dr_shift_reg_2_/CLK (DFFX1_HVT)              0.00      99.50 r
-  library setup time                                     -0.07      99.43
-  data required time                                                99.43
-  --------------------------------------------------------------------------
-  data required time                                                99.43
-  data arrival time                                                 -3.68
-  --------------------------------------------------------------------------
-  slack (MET)                                                       95.75
-
-
-  Startpoint: u_boot_rom/tap_state_reg_3_
-              (rising edge-triggered flip-flop clocked by jtag_tck)
-  Endpoint: u_boot_rom/dr_shift_reg_1_
-            (rising edge-triggered flip-flop clocked by jtag_tck)
-  Path Group: reg2reg
-  Path Type: max
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
-
-  Point                                                   Incr       Path
-  --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  u_boot_rom/tap_state_reg_3_/CLK (DFFX1_HVT)             0.00       0.00 r
-  u_boot_rom/tap_state_reg_3_/QN (DFFX1_HVT)              0.14       0.14 r
-  u_boot_rom/U3/Y (AND3X1_HVT)                            0.38       0.52 r
-  u_boot_rom/U4/Y (INVX0_HVT)                             0.28       0.80 f
-  u_boot_rom/U95/Y (NOR2X0_HVT)                           0.33       1.12 r
-  u_boot_rom/U96/Y (NBUFFX2_HVT)                          0.92       2.05 r
-  u_boot_rom/U100/Y (AO22X1_HVT)                          1.48       3.53 r
-  u_boot_rom/dr_shift_reg_1_/D (DFFX1_HVT)                0.15       3.68 r
-  data arrival time                                                  3.68
-
-  clock jtag_tck (rise edge)                            100.00     100.00
-  clock network delay (ideal)                             0.00     100.00
-  clock uncertainty                                      -0.50      99.50
-  u_boot_rom/dr_shift_reg_1_/CLK (DFFX1_HVT)              0.00      99.50 r
-  library setup time                                     -0.07      99.43
-  data required time                                                99.43
-  --------------------------------------------------------------------------
-  data required time                                                99.43
-  data arrival time                                                 -3.68
-  --------------------------------------------------------------------------
-  slack (MET)                                                       95.75
-
-
-  Startpoint: serial_sink_valid
+  Startpoint: serial_source_ready
               (input port clocked by sys_clk)
-  Endpoint: uart_core_rx_fifo_level0_reg_4_
+  Endpoint: uart_core_tx_fifo_level0_reg_3_
             (rising edge-triggered flip-flop clocked by sys_clk)
   Path Group: in2reg
   Path Type: max
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-
-  Point                                                   Incr       Path
-  --------------------------------------------------------------------------
-  clock sys_clk (rise edge)                               0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  input external delay                                    2.00       2.00 f
-  serial_sink_valid (in)                                  0.01       2.01 f
-  U3939/Y (INVX0_HVT)                                     0.26       2.27 r
-  U3940/Y (OR3X1_HVT)                                     0.24       2.50 r
-  U3982/Y (INVX0_HVT)                                     0.28       2.78 f
-  U3983/Y (AND2X1_HVT)                                    0.27       3.06 f
-  U3984/Y (AND2X1_HVT)                                    0.30       3.36 f
-  U3985/SO (HADDX1_HVT)                                   0.40       3.76 r
-  uart_core_rx_fifo_level0_reg_4_/D (DFFX1_HVT)           0.16       3.92 r
-  data arrival time                                                  3.92
-
-  clock sys_clk (rise edge)                              10.00      10.00
-  clock network delay (ideal)                             0.00      10.00
-  clock uncertainty                                      -0.30       9.70
-  uart_core_rx_fifo_level0_reg_4_/CLK (DFFX1_HVT)         0.00       9.70 r
-  library setup time                                     -0.04       9.66
-  data required time                                                 9.66
-  --------------------------------------------------------------------------
-  data required time                                                 9.66
-  data arrival time                                                 -3.92
-  --------------------------------------------------------------------------
-  slack (MET)                                                        5.73
-
-
-  Startpoint: serial_sink_valid
-              (input port clocked by sys_clk)
-  Endpoint: uart_core_rx_fifo_level0_reg_3_
-            (rising edge-triggered flip-flop clocked by sys_clk)
-  Path Group: in2reg
-  Path Type: max
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-
-  Point                                                   Incr       Path
-  --------------------------------------------------------------------------
-  clock sys_clk (rise edge)                               0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  input external delay                                    2.00       2.00 f
-  serial_sink_valid (in)                                  0.01       2.01 f
-  U3939/Y (INVX0_HVT)                                     0.26       2.27 r
-  U3940/Y (OR3X1_HVT)                                     0.24       2.50 r
-  U3982/Y (INVX0_HVT)                                     0.28       2.78 f
-  U3983/Y (AND2X1_HVT)                                    0.27       3.06 f
-  U3986/Y (INVX0_HVT)                                     0.26       3.32 r
-  U3987/Y (AO22X1_HVT)                                    0.24       3.56 r
-  uart_core_rx_fifo_level0_reg_3_/D (DFFX1_HVT)           0.16       3.72 r
-  data arrival time                                                  3.72
-
-  clock sys_clk (rise edge)                              10.00      10.00
-  clock network delay (ideal)                             0.00      10.00
-  clock uncertainty                                      -0.30       9.70
-  uart_core_rx_fifo_level0_reg_3_/CLK (DFFX1_HVT)         0.00       9.70 r
-  library setup time                                     -0.05       9.65
-  data required time                                                 9.65
-  --------------------------------------------------------------------------
-  data required time                                                 9.65
-  data arrival time                                                 -3.72
-  --------------------------------------------------------------------------
-  slack (MET)                                                        5.93
-
-
-  Startpoint: serial_sink_valid
-              (input port clocked by sys_clk)
-  Endpoint: uart_core_rx_fifo_level0_reg_2_
-            (rising edge-triggered flip-flop clocked by sys_clk)
-  Path Group: in2reg
-  Path Type: max
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
   input external delay                                    2.00       2.00 r
-  serial_sink_valid (in)                                  0.01       2.01 r
-  U3939/Y (INVX0_HVT)                                     0.27       2.27 f
-  U3940/Y (OR3X1_HVT)                                     0.24       2.51 f
-  U3982/Y (INVX0_HVT)                                     0.27       2.78 r
-  U3988/Y (AO22X1_HVT)                                    0.28       3.06 r
-  uart_core_rx_fifo_level0_reg_2_/D (DFFX1_HVT)           0.16       3.22 r
-  data arrival time                                                  3.22
+  serial_source_ready (in)                                0.00       2.00 r
+  U5402/Y (OR2X1_HVT)                                     0.26       2.26 r
+  U4939/Y (NAND2X0_HVT)                                   0.45       2.71 f
+  U4223/Y (INVX0_HVT)                                     0.89       3.60 r
+  U5404/Y (NAND2X0_HVT)                                   1.13       4.72 f
+  U4759/Y (AO222X1_HVT)                                   0.34       5.07 f
+  U4312/Y (INVX0_HVT)                                     0.27       5.34 r
+  U5408/Y (AND2X1_HVT)                                    0.32       5.65 r
+  U4986/Y (NAND3X0_HVT)                                   0.25       5.90 f
+  U4946/Y (NAND3X0_HVT)                                   0.22       6.12 r
+  uart_core_tx_fifo_level0_reg_3_/D (DFFX1_HVT)           0.18       6.30 r
+  data arrival time                                                  6.30
 
   clock sys_clk (rise edge)                              10.00      10.00
   clock network delay (ideal)                             0.00      10.00
   clock uncertainty                                      -0.30       9.70
-  uart_core_rx_fifo_level0_reg_2_/CLK (DFFX1_HVT)         0.00       9.70 r
+  uart_core_tx_fifo_level0_reg_3_/CLK (DFFX1_HVT)         0.00       9.70 r
   library setup time                                     -0.05       9.65
   data required time                                                 9.65
   --------------------------------------------------------------------------
   data required time                                                 9.65
-  data arrival time                                                 -3.22
+  data arrival time                                                 -6.30
   --------------------------------------------------------------------------
-  slack (MET)                                                        6.43
+  slack (MET)                                                        3.35
 
 
-  Startpoint: serial_sink_valid
+  Startpoint: serial_source_ready
               (input port clocked by sys_clk)
-  Endpoint: uart_core_rx_fifo_level0_reg_1_
+  Endpoint: uart_core_tx_fifo_level0_reg_2_
             (rising edge-triggered flip-flop clocked by sys_clk)
   Path Group: in2reg
   Path Type: max
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
-  input external delay                                    2.00       2.00 f
-  serial_sink_valid (in)                                  0.01       2.01 f
-  U3939/Y (INVX0_HVT)                                     0.26       2.27 r
-  U3940/Y (OR3X1_HVT)                                     0.24       2.50 r
-  U3941/Y (AND2X1_HVT)                                    0.29       2.79 r
-  uart_core_rx_fifo_level0_reg_1_/D (DFFX1_HVT)           0.16       2.96 r
-  data arrival time                                                  2.96
+  input external delay                                    2.00       2.00 r
+  serial_source_ready (in)                                0.00       2.00 r
+  U5402/Y (OR2X1_HVT)                                     0.26       2.26 r
+  U4939/Y (NAND2X0_HVT)                                   0.45       2.71 f
+  U4223/Y (INVX0_HVT)                                     0.89       3.60 r
+  U5404/Y (NAND2X0_HVT)                                   1.13       4.72 f
+  U4759/Y (AO222X1_HVT)                                   0.34       5.07 f
+  U4312/Y (INVX0_HVT)                                     0.27       5.34 r
+  U5273/Y (AO22X1_HVT)                                    0.34       5.68 r
+  uart_core_tx_fifo_level0_reg_2_/D (DFFX1_HVT)           0.18       5.86 r
+  data arrival time                                                  5.86
 
   clock sys_clk (rise edge)                              10.00      10.00
   clock network delay (ideal)                             0.00      10.00
   clock uncertainty                                      -0.30       9.70
-  uart_core_rx_fifo_level0_reg_1_/CLK (DFFX1_HVT)         0.00       9.70 r
+  uart_core_tx_fifo_level0_reg_2_/CLK (DFFX1_HVT)         0.00       9.70 r
+  library setup time                                     -0.05       9.65
+  data required time                                                 9.65
+  --------------------------------------------------------------------------
+  data required time                                                 9.65
+  data arrival time                                                 -5.86
+  --------------------------------------------------------------------------
+  slack (MET)                                                        3.79
+
+
+  Startpoint: serial_source_ready
+              (input port clocked by sys_clk)
+  Endpoint: uart_core_tx_fifo_consume_reg_2_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: in2reg
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    2.00       2.00 r
+  serial_source_ready (in)                                0.00       2.00 r
+  U5402/Y (OR2X1_HVT)                                     0.26       2.26 r
+  U4939/Y (NAND2X0_HVT)                                   0.45       2.71 f
+  U4223/Y (INVX0_HVT)                                     0.89       3.60 r
+  U7700/Y (NAND2X0_HVT)                                   1.14       4.74 f
+  U4169/Y (INVX0_HVT)                                     0.32       5.06 r
+  U7702/Y (NAND2X0_HVT)                                   0.25       5.31 f
+  U7703/Y (AOI21X1_HVT)                                   0.30       5.61 r
+  uart_core_tx_fifo_consume_reg_2_/D (DFFX1_HVT)          0.18       5.79 r
+  data arrival time                                                  5.79
+
+  clock sys_clk (rise edge)                              10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -0.30       9.70
+  uart_core_tx_fifo_consume_reg_2_/CLK (DFFX1_HVT)        0.00       9.70 r
   library setup time                                     -0.04       9.66
   data required time                                                 9.66
   --------------------------------------------------------------------------
   data required time                                                 9.66
-  data arrival time                                                 -2.96
+  data arrival time                                                 -5.79
   --------------------------------------------------------------------------
-  slack (MET)                                                        6.70
+  slack (MET)                                                        3.87
 
 
-  Startpoint: serial_sink_valid
+  Startpoint: serial_source_ready
               (input port clocked by sys_clk)
-  Endpoint: uart_core_rx_fifo_level0_reg_0_
+  Endpoint: uart_core_tx_fifo_consume_reg_1_
             (rising edge-triggered flip-flop clocked by sys_clk)
   Path Group: in2reg
   Path Type: max
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
-  input external delay                                    2.00       2.00 f
-  serial_sink_valid (in)                                  0.01       2.01 f
-  U3923/Y (AND2X1_HVT)                                    0.30       2.30 f
-  U3927/Y (XOR2X1_HVT)                                    0.43       2.73 r
-  uart_core_rx_fifo_level0_reg_0_/D (DFFX1_HVT)           0.16       2.90 r
-  data arrival time                                                  2.90
+  input external delay                                    2.00       2.00 r
+  serial_source_ready (in)                                0.00       2.00 r
+  U5402/Y (OR2X1_HVT)                                     0.26       2.26 r
+  U4939/Y (NAND2X0_HVT)                                   0.45       2.71 f
+  U4223/Y (INVX0_HVT)                                     0.89       3.60 r
+  U7700/Y (NAND2X0_HVT)                                   1.14       4.74 f
+  U4169/Y (INVX0_HVT)                                     0.32       5.06 r
+  U7702/Y (NAND2X0_HVT)                                   0.25       5.31 f
+  U7704/Y (OA21X1_HVT)                                    0.26       5.57 f
+  uart_core_tx_fifo_consume_reg_1_/D (DFFX1_HVT)          0.18       5.75 f
+  data arrival time                                                  5.75
 
   clock sys_clk (rise edge)                              10.00      10.00
   clock network delay (ideal)                             0.00      10.00
   clock uncertainty                                      -0.30       9.70
-  uart_core_rx_fifo_level0_reg_0_/CLK (DFFX1_HVT)         0.00       9.70 r
-  library setup time                                     -0.05       9.65
-  data required time                                                 9.65
+  uart_core_tx_fifo_consume_reg_1_/CLK (DFFX1_HVT)        0.00       9.70 r
+  library setup time                                      0.02       9.72
+  data required time                                                 9.72
   --------------------------------------------------------------------------
-  data required time                                                 9.65
-  data arrival time                                                 -2.90
+  data required time                                                 9.72
+  data arrival time                                                 -5.75
   --------------------------------------------------------------------------
-  slack (MET)                                                        6.76
+  slack (MET)                                                        3.97
 
 
-  Startpoint: jtag_tms (input port clocked by jtag_tck)
-  Endpoint: u_boot_rom/tap_state_reg_1_
-            (rising edge-triggered flip-flop clocked by jtag_tck)
+  Startpoint: serial_sink_valid
+              (input port clocked by sys_clk)
+  Endpoint: storage_1_reg_7__0_
+            (rising edge-triggered flip-flop clocked by sys_clk)
   Path Group: in2reg
   Path Type: max
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
-  Point                                                   Incr       Path
-  --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  input external delay                                   20.00      20.00 f
-  jtag_tms (in)                                           0.01      20.01 f
-  u_boot_rom/jtag_tms (rom_32k_blackbox)                  0.00      20.01 f
-  u_boot_rom/U80/Y (INVX0_HVT)                            0.38      20.40 r
-  u_boot_rom/U86/Y (OA221X1_HVT)                          0.31      20.70 r
-  u_boot_rom/U87/Y (OA222X1_HVT)                          0.24      20.95 r
-  u_boot_rom/U88/Y (AO22X1_HVT)                           0.22      21.17 r
-  u_boot_rom/tap_state_reg_1_/D (DFFX1_HVT)               0.15      21.32 r
-  data arrival time                                                 21.32
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  input external delay                     2.00       2.00 r
+  serial_sink_valid (in)                   0.01       2.01 r
+  U7732/Y (NAND2X0_HVT)                    0.31       2.31 f
+  U4214/Y (INVX0_HVT)                      0.31       2.62 r
+  U7913/Y (NAND4X0_HVT)                    0.86       3.49 f
+  U4164/Y (INVX0_HVT)                      0.32       3.81 r
+  U4791/Y (NAND2X0_HVT)                    0.36       4.17 f
+  U4087/Y (INVX0_HVT)                      0.69       4.86 r
+  U7921/Y (AO22X1_HVT)                     0.63       5.50 r
+  storage_1_reg_7__0_/D (DFFX1_HVT)        0.18       5.68 r
+  data arrival time                                   5.68
 
-  clock jtag_tck (rise edge)                            100.00     100.00
-  clock network delay (ideal)                             0.00     100.00
-  clock uncertainty                                      -0.50      99.50
-  u_boot_rom/tap_state_reg_1_/CLK (DFFX1_HVT)             0.00      99.50 r
-  library setup time                                     -0.07      99.43
-  data required time                                                99.43
-  --------------------------------------------------------------------------
-  data required time                                                99.43
-  data arrival time                                                -21.32
-  --------------------------------------------------------------------------
-  slack (MET)                                                       78.12
+  clock sys_clk (rise edge)               10.00      10.00
+  clock network delay (ideal)              0.00      10.00
+  clock uncertainty                       -0.30       9.70
+  storage_1_reg_7__0_/CLK (DFFX1_HVT)      0.00       9.70 r
+  library setup time                      -0.05       9.65
+  data required time                                  9.65
+  -----------------------------------------------------------
+  data required time                                  9.65
+  data arrival time                                  -5.68
+  -----------------------------------------------------------
+  slack (MET)                                         3.98
 
 
-  Startpoint: jtag_tms (input port clocked by jtag_tck)
-  Endpoint: u_boot_rom/tap_state_reg_0_
-            (rising edge-triggered flip-flop clocked by jtag_tck)
+  Startpoint: serial_sink_valid
+              (input port clocked by sys_clk)
+  Endpoint: storage_1_reg_7__1_
+            (rising edge-triggered flip-flop clocked by sys_clk)
   Path Group: in2reg
   Path Type: max
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
-  Point                                                   Incr       Path
-  --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  input external delay                                   20.00      20.00 f
-  jtag_tms (in)                                           0.01      20.01 f
-  u_boot_rom/jtag_tms (rom_32k_blackbox)                  0.00      20.01 f
-  u_boot_rom/U80/Y (INVX0_HVT)                            0.38      20.40 r
-  u_boot_rom/U90/Y (AO22X1_HVT)                           0.30      20.69 r
-  u_boot_rom/U91/Y (AO22X1_HVT)                           0.22      20.91 r
-  u_boot_rom/tap_state_reg_0_/D (DFFX1_HVT)               0.15      21.06 r
-  data arrival time                                                 21.06
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  input external delay                     2.00       2.00 r
+  serial_sink_valid (in)                   0.01       2.01 r
+  U7732/Y (NAND2X0_HVT)                    0.31       2.31 f
+  U4214/Y (INVX0_HVT)                      0.31       2.62 r
+  U7913/Y (NAND4X0_HVT)                    0.86       3.49 f
+  U4164/Y (INVX0_HVT)                      0.32       3.81 r
+  U4791/Y (NAND2X0_HVT)                    0.36       4.17 f
+  U4087/Y (INVX0_HVT)                      0.69       4.86 r
+  U7920/Y (AO22X1_HVT)                     0.63       5.50 r
+  storage_1_reg_7__1_/D (DFFX1_HVT)        0.18       5.68 r
+  data arrival time                                   5.68
 
-  clock jtag_tck (rise edge)                            100.00     100.00
-  clock network delay (ideal)                             0.00     100.00
-  clock uncertainty                                      -0.50      99.50
-  u_boot_rom/tap_state_reg_0_/CLK (DFFX1_HVT)             0.00      99.50 r
-  library setup time                                     -0.07      99.43
-  data required time                                                99.43
-  --------------------------------------------------------------------------
-  data required time                                                99.43
-  data arrival time                                                -21.06
-  --------------------------------------------------------------------------
-  slack (MET)                                                       78.37
+  clock sys_clk (rise edge)               10.00      10.00
+  clock network delay (ideal)              0.00      10.00
+  clock uncertainty                       -0.30       9.70
+  storage_1_reg_7__1_/CLK (DFFX1_HVT)      0.00       9.70 r
+  library setup time                      -0.05       9.65
+  data required time                                  9.65
+  -----------------------------------------------------------
+  data required time                                  9.65
+  data arrival time                                  -5.68
+  -----------------------------------------------------------
+  slack (MET)                                         3.98
 
 
-  Startpoint: jtag_tms (input port clocked by jtag_tck)
-  Endpoint: u_boot_rom/tap_state_reg_2_
-            (rising edge-triggered flip-flop clocked by jtag_tck)
+  Startpoint: serial_sink_valid
+              (input port clocked by sys_clk)
+  Endpoint: storage_1_reg_7__2_
+            (rising edge-triggered flip-flop clocked by sys_clk)
   Path Group: in2reg
   Path Type: max
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
-  Point                                                   Incr       Path
-  --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  input external delay                                   20.00      20.00 f
-  jtag_tms (in)                                           0.01      20.01 f
-  u_boot_rom/jtag_tms (rom_32k_blackbox)                  0.00      20.01 f
-  u_boot_rom/U80/Y (INVX0_HVT)                            0.38      20.40 r
-  u_boot_rom/U81/Y (OA221X1_HVT)                          0.31      20.70 r
-  u_boot_rom/tap_state_reg_2_/D (DFFX1_HVT)               0.15      20.85 r
-  data arrival time                                                 20.85
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  input external delay                     2.00       2.00 r
+  serial_sink_valid (in)                   0.01       2.01 r
+  U7732/Y (NAND2X0_HVT)                    0.31       2.31 f
+  U4214/Y (INVX0_HVT)                      0.31       2.62 r
+  U7913/Y (NAND4X0_HVT)                    0.86       3.49 f
+  U4164/Y (INVX0_HVT)                      0.32       3.81 r
+  U4791/Y (NAND2X0_HVT)                    0.36       4.17 f
+  U4087/Y (INVX0_HVT)                      0.69       4.86 r
+  U7919/Y (AO22X1_HVT)                     0.63       5.50 r
+  storage_1_reg_7__2_/D (DFFX1_HVT)        0.18       5.68 r
+  data arrival time                                   5.68
 
-  clock jtag_tck (rise edge)                            100.00     100.00
-  clock network delay (ideal)                             0.00     100.00
-  clock uncertainty                                      -0.50      99.50
-  u_boot_rom/tap_state_reg_2_/CLK (DFFX1_HVT)             0.00      99.50 r
-  library setup time                                     -0.07      99.43
-  data required time                                                99.43
-  --------------------------------------------------------------------------
-  data required time                                                99.43
-  data arrival time                                                -20.85
-  --------------------------------------------------------------------------
-  slack (MET)                                                       78.58
+  clock sys_clk (rise edge)               10.00      10.00
+  clock network delay (ideal)              0.00      10.00
+  clock uncertainty                       -0.30       9.70
+  storage_1_reg_7__2_/CLK (DFFX1_HVT)      0.00       9.70 r
+  library setup time                      -0.05       9.65
+  data required time                                  9.65
+  -----------------------------------------------------------
+  data required time                                  9.65
+  data arrival time                                  -5.68
+  -----------------------------------------------------------
+  slack (MET)                                         3.98
 
 
-  Startpoint: jtag_tms (input port clocked by jtag_tck)
-  Endpoint: u_boot_rom/tap_state_reg_3_
-            (rising edge-triggered flip-flop clocked by jtag_tck)
+  Startpoint: serial_sink_valid
+              (input port clocked by sys_clk)
+  Endpoint: storage_1_reg_7__3_
+            (rising edge-triggered flip-flop clocked by sys_clk)
   Path Group: in2reg
   Path Type: max
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
-  Point                                                   Incr       Path
-  --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  input external delay                                   20.00      20.00 r
-  jtag_tms (in)                                           0.01      20.01 r
-  u_boot_rom/jtag_tms (rom_32k_blackbox)                  0.00      20.01 r
-  u_boot_rom/U75/Y (AND4X1_HVT)                           0.39      20.40 r
-  u_boot_rom/tap_state_reg_3_/D (DFFX1_HVT)               0.15      20.54 r
-  data arrival time                                                 20.54
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  input external delay                     2.00       2.00 r
+  serial_sink_valid (in)                   0.01       2.01 r
+  U7732/Y (NAND2X0_HVT)                    0.31       2.31 f
+  U4214/Y (INVX0_HVT)                      0.31       2.62 r
+  U7913/Y (NAND4X0_HVT)                    0.86       3.49 f
+  U4164/Y (INVX0_HVT)                      0.32       3.81 r
+  U4791/Y (NAND2X0_HVT)                    0.36       4.17 f
+  U4087/Y (INVX0_HVT)                      0.69       4.86 r
+  U7918/Y (AO22X1_HVT)                     0.63       5.50 r
+  storage_1_reg_7__3_/D (DFFX1_HVT)        0.18       5.68 r
+  data arrival time                                   5.68
 
-  clock jtag_tck (rise edge)                            100.00     100.00
-  clock network delay (ideal)                             0.00     100.00
-  clock uncertainty                                      -0.50      99.50
-  u_boot_rom/tap_state_reg_3_/CLK (DFFX1_HVT)             0.00      99.50 r
-  library setup time                                     -0.07      99.43
-  data required time                                                99.43
-  --------------------------------------------------------------------------
-  data required time                                                99.43
-  data arrival time                                                -20.54
-  --------------------------------------------------------------------------
-  slack (MET)                                                       78.88
+  clock sys_clk (rise edge)               10.00      10.00
+  clock network delay (ideal)              0.00      10.00
+  clock uncertainty                       -0.30       9.70
+  storage_1_reg_7__3_/CLK (DFFX1_HVT)      0.00       9.70 r
+  library setup time                      -0.05       9.65
+  data required time                                  9.65
+  -----------------------------------------------------------
+  data required time                                  9.65
+  data arrival time                                  -5.68
+  -----------------------------------------------------------
+  slack (MET)                                         3.98
 
 
-  Startpoint: jtag_tdi (input port clocked by jtag_tck)
-  Endpoint: u_boot_rom/dr_shift_reg_45_
-            (rising edge-triggered flip-flop clocked by jtag_tck)
+  Startpoint: serial_sink_valid
+              (input port clocked by sys_clk)
+  Endpoint: storage_1_reg_7__4_
+            (rising edge-triggered flip-flop clocked by sys_clk)
   Path Group: in2reg
   Path Type: max
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
-  rom_32k_blackbox   1000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
-  Point                                                   Incr       Path
-  --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
-  clock network delay (ideal)                             0.00       0.00
-  input external delay                                   20.00      20.00 r
-  jtag_tdi (in)                                           0.00      20.00 r
-  u_boot_rom/jtag_tdi (rom_32k_blackbox)                  0.00      20.00 r
-  u_boot_rom/U191/Y (AO22X1_HVT)                          0.23      20.24 r
-  u_boot_rom/dr_shift_reg_45_/D (DFFX1_HVT)               0.15      20.38 r
-  data arrival time                                                 20.38
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  input external delay                     2.00       2.00 r
+  serial_sink_valid (in)                   0.01       2.01 r
+  U7732/Y (NAND2X0_HVT)                    0.31       2.31 f
+  U4214/Y (INVX0_HVT)                      0.31       2.62 r
+  U7913/Y (NAND4X0_HVT)                    0.86       3.49 f
+  U4164/Y (INVX0_HVT)                      0.32       3.81 r
+  U4791/Y (NAND2X0_HVT)                    0.36       4.17 f
+  U4087/Y (INVX0_HVT)                      0.69       4.86 r
+  U7917/Y (AO22X1_HVT)                     0.63       5.50 r
+  storage_1_reg_7__4_/D (DFFX1_HVT)        0.18       5.68 r
+  data arrival time                                   5.68
 
-  clock jtag_tck (rise edge)                            100.00     100.00
-  clock network delay (ideal)                             0.00     100.00
-  clock uncertainty                                      -0.50      99.50
-  u_boot_rom/dr_shift_reg_45_/CLK (DFFX1_HVT)             0.00      99.50 r
-  library setup time                                     -0.07      99.43
-  data required time                                                99.43
-  --------------------------------------------------------------------------
-  data required time                                                99.43
-  data arrival time                                                -20.38
-  --------------------------------------------------------------------------
-  slack (MET)                                                       79.05
+  clock sys_clk (rise edge)               10.00      10.00
+  clock network delay (ideal)              0.00      10.00
+  clock uncertainty                       -0.30       9.70
+  storage_1_reg_7__4_/CLK (DFFX1_HVT)      0.00       9.70 r
+  library setup time                      -0.05       9.65
+  data required time                                  9.65
+  -----------------------------------------------------------
+  data required time                                  9.65
+  data arrival time                                  -5.68
+  -----------------------------------------------------------
+  slack (MET)                                         3.98
+
+
+  Startpoint: serial_sink_valid
+              (input port clocked by sys_clk)
+  Endpoint: storage_1_reg_7__5_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: in2reg
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  input external delay                     2.00       2.00 r
+  serial_sink_valid (in)                   0.01       2.01 r
+  U7732/Y (NAND2X0_HVT)                    0.31       2.31 f
+  U4214/Y (INVX0_HVT)                      0.31       2.62 r
+  U7913/Y (NAND4X0_HVT)                    0.86       3.49 f
+  U4164/Y (INVX0_HVT)                      0.32       3.81 r
+  U4791/Y (NAND2X0_HVT)                    0.36       4.17 f
+  U4087/Y (INVX0_HVT)                      0.69       4.86 r
+  U7916/Y (AO22X1_HVT)                     0.63       5.50 r
+  storage_1_reg_7__5_/D (DFFX1_HVT)        0.18       5.68 r
+  data arrival time                                   5.68
+
+  clock sys_clk (rise edge)               10.00      10.00
+  clock network delay (ideal)              0.00      10.00
+  clock uncertainty                       -0.30       9.70
+  storage_1_reg_7__5_/CLK (DFFX1_HVT)      0.00       9.70 r
+  library setup time                      -0.05       9.65
+  data required time                                  9.65
+  -----------------------------------------------------------
+  data required time                                  9.65
+  data arrival time                                  -5.68
+  -----------------------------------------------------------
+  slack (MET)                                         3.98
 
 
   Startpoint: uart_core_rx_fifo_level0_reg_1_
@@ -758,18 +1298,18 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
   clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
-  uart_core_rx_fifo_level0_reg_1_/CLK (DFFX1_HVT)         0.00       0.00 r
-  uart_core_rx_fifo_level0_reg_1_/QN (DFFX1_HVT)          0.19       0.19 r
-  U3926/Y (AND4X1_HVT)                                    0.30       0.50 r
-  U3925/Y (NAND2X2_HVT)                                   0.29       0.78 f
-  serial_sink_ready (out)                                 3.54       4.32 f
-  data arrival time                                                  4.32
+  uart_core_rx_fifo_level0_reg_1_/CLK (DFFX1_HVT)         0.00 #     0.00 r
+  uart_core_rx_fifo_level0_reg_1_/QN (DFFX1_HVT)          0.20       0.20 r
+  U5303/Y (AND4X1_HVT)                                    0.37       0.57 r
+  U3964/Y (NAND2X2_HVT)                                   0.38       0.95 f
+  serial_sink_ready (out)                                 4.57       5.52 f
+  data arrival time                                                  5.52
 
   clock sys_clk (rise edge)                              10.00      10.00
   clock network delay (ideal)                             0.00      10.00
@@ -778,42 +1318,297 @@ Wire Load Model Mode: enclosed
   data required time                                                 7.70
   --------------------------------------------------------------------------
   data required time                                                 7.70
-  data arrival time                                                 -4.32
+  data arrival time                                                 -5.52
   --------------------------------------------------------------------------
-  slack (MET)                                                        3.38
+  slack (MET)                                                        2.18
 
 
-  Startpoint: u_boot_rom/dr_shift_reg_0_
-              (rising edge-triggered flip-flop clocked by jtag_tck)
-  Endpoint: jtag_tdo (output port clocked by jtag_tck)
+  Startpoint: storage_dat1_reg_7_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: serial_source_data[7]
+            (output port clocked by sys_clk)
   Path Group: reg2out
   Path Type: max
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  soc_top            2000000               saed32hvt_tt1p05v25c
+  soc_top            4000000               saed32hvt_tt1p05v25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  storage_dat1_reg_7_/CLK (DFFX2_HVT)      0.00 #     0.00 r
+  storage_dat1_reg_7_/Q (DFFX2_HVT)        0.27       0.27 f
+  serial_source_data[7] (out)              3.94       4.21 f
+  data arrival time                                   4.21
+
+  clock sys_clk (rise edge)               10.00      10.00
+  clock network delay (ideal)              0.00      10.00
+  clock uncertainty                       -0.30       9.70
+  output external delay                   -2.00       7.70
+  data required time                                  7.70
+  -----------------------------------------------------------
+  data required time                                  7.70
+  data arrival time                                  -4.21
+  -----------------------------------------------------------
+  slack (MET)                                         3.49
+
+
+  Startpoint: storage_dat1_reg_6_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: serial_source_data[6]
+            (output port clocked by sys_clk)
+  Path Group: reg2out
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  storage_dat1_reg_6_/CLK (DFFX2_HVT)      0.00 #     0.00 r
+  storage_dat1_reg_6_/Q (DFFX2_HVT)        0.27       0.27 f
+  serial_source_data[6] (out)              3.94       4.21 f
+  data arrival time                                   4.21
+
+  clock sys_clk (rise edge)               10.00      10.00
+  clock network delay (ideal)              0.00      10.00
+  clock uncertainty                       -0.30       9.70
+  output external delay                   -2.00       7.70
+  data required time                                  7.70
+  -----------------------------------------------------------
+  data required time                                  7.70
+  data arrival time                                  -4.21
+  -----------------------------------------------------------
+  slack (MET)                                         3.49
+
+
+  Startpoint: storage_dat1_reg_5_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: serial_source_data[5]
+            (output port clocked by sys_clk)
+  Path Group: reg2out
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  storage_dat1_reg_5_/CLK (DFFX2_HVT)      0.00 #     0.00 r
+  storage_dat1_reg_5_/Q (DFFX2_HVT)        0.27       0.27 f
+  serial_source_data[5] (out)              3.94       4.21 f
+  data arrival time                                   4.21
+
+  clock sys_clk (rise edge)               10.00      10.00
+  clock network delay (ideal)              0.00      10.00
+  clock uncertainty                       -0.30       9.70
+  output external delay                   -2.00       7.70
+  data required time                                  7.70
+  -----------------------------------------------------------
+  data required time                                  7.70
+  data arrival time                                  -4.21
+  -----------------------------------------------------------
+  slack (MET)                                         3.49
+
+
+  Startpoint: storage_dat1_reg_4_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: serial_source_data[4]
+            (output port clocked by sys_clk)
+  Path Group: reg2out
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  storage_dat1_reg_4_/CLK (DFFX2_HVT)      0.00 #     0.00 r
+  storage_dat1_reg_4_/Q (DFFX2_HVT)        0.27       0.27 f
+  serial_source_data[4] (out)              3.94       4.21 f
+  data arrival time                                   4.21
+
+  clock sys_clk (rise edge)               10.00      10.00
+  clock network delay (ideal)              0.00      10.00
+  clock uncertainty                       -0.30       9.70
+  output external delay                   -2.00       7.70
+  data required time                                  7.70
+  -----------------------------------------------------------
+  data required time                                  7.70
+  data arrival time                                  -4.21
+  -----------------------------------------------------------
+  slack (MET)                                         3.49
+
+
+  Startpoint: storage_dat1_reg_3_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: serial_source_data[3]
+            (output port clocked by sys_clk)
+  Path Group: reg2out
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  storage_dat1_reg_3_/CLK (DFFX2_HVT)      0.00 #     0.00 r
+  storage_dat1_reg_3_/Q (DFFX2_HVT)        0.27       0.27 f
+  serial_source_data[3] (out)              3.94       4.21 f
+  data arrival time                                   4.21
+
+  clock sys_clk (rise edge)               10.00      10.00
+  clock network delay (ideal)              0.00      10.00
+  clock uncertainty                       -0.30       9.70
+  output external delay                   -2.00       7.70
+  data required time                                  7.70
+  -----------------------------------------------------------
+  data required time                                  7.70
+  data arrival time                                  -4.21
+  -----------------------------------------------------------
+  slack (MET)                                         3.49
+
+
+  Startpoint: storage_dat1_reg_2_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: serial_source_data[2]
+            (output port clocked by sys_clk)
+  Path Group: reg2out
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  storage_dat1_reg_2_/CLK (DFFX2_HVT)      0.00 #     0.00 r
+  storage_dat1_reg_2_/Q (DFFX2_HVT)        0.27       0.27 f
+  serial_source_data[2] (out)              3.94       4.21 f
+  data arrival time                                   4.21
+
+  clock sys_clk (rise edge)               10.00      10.00
+  clock network delay (ideal)              0.00      10.00
+  clock uncertainty                       -0.30       9.70
+  output external delay                   -2.00       7.70
+  data required time                                  7.70
+  -----------------------------------------------------------
+  data required time                                  7.70
+  data arrival time                                  -4.21
+  -----------------------------------------------------------
+  slack (MET)                                         3.49
+
+
+  Startpoint: storage_dat1_reg_1_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: serial_source_data[1]
+            (output port clocked by sys_clk)
+  Path Group: reg2out
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  storage_dat1_reg_1_/CLK (DFFX2_HVT)      0.00 #     0.00 r
+  storage_dat1_reg_1_/Q (DFFX2_HVT)        0.27       0.27 f
+  serial_source_data[1] (out)              3.94       4.21 f
+  data arrival time                                   4.21
+
+  clock sys_clk (rise edge)               10.00      10.00
+  clock network delay (ideal)              0.00      10.00
+  clock uncertainty                       -0.30       9.70
+  output external delay                   -2.00       7.70
+  data required time                                  7.70
+  -----------------------------------------------------------
+  data required time                                  7.70
+  data arrival time                                  -4.21
+  -----------------------------------------------------------
+  slack (MET)                                         3.49
+
+
+  Startpoint: storage_dat1_reg_0_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: serial_source_data[0]
+            (output port clocked by sys_clk)
+  Path Group: reg2out
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock sys_clk (rise edge)                0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  storage_dat1_reg_0_/CLK (DFFX2_HVT)      0.00 #     0.00 r
+  storage_dat1_reg_0_/Q (DFFX2_HVT)        0.27       0.27 f
+  serial_source_data[0] (out)              3.94       4.21 f
+  data arrival time                                   4.21
+
+  clock sys_clk (rise edge)               10.00      10.00
+  clock network delay (ideal)              0.00      10.00
+  clock uncertainty                       -0.30       9.70
+  output external delay                   -2.00       7.70
+  data required time                                  7.70
+  -----------------------------------------------------------
+  data required time                                  7.70
+  data arrival time                                  -4.21
+  -----------------------------------------------------------
+  slack (MET)                                         3.49
+
+
+  Startpoint: uart_core_tx_fifo_readable_reg
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: serial_source_valid
+            (output port clocked by sys_clk)
+  Path Group: reg2out
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            4000000               saed32hvt_tt1p05v25c
 
   Point                                                   Incr       Path
   --------------------------------------------------------------------------
-  clock jtag_tck (rise edge)                              0.00       0.00
+  clock sys_clk (rise edge)                               0.00       0.00
   clock network delay (ideal)                             0.00       0.00
-  u_boot_rom/dr_shift_reg_0_/CLK (DFFX1_HVT)              0.00       0.00 r
-  u_boot_rom/dr_shift_reg_0_/QN (DFFX1_HVT)               0.12       0.12 r
-  u_boot_rom/jtag_tdo_BAR (rom_32k_blackbox)              0.00       0.12 r
-  U3924/Y (INVX2_HVT)                                     0.49       0.61 f
-  jtag_tdo (out)                                          2.94       3.55 f
-  data arrival time                                                  3.55
+  uart_core_tx_fifo_readable_reg/CLK (DFFX2_LVT)          0.00 #     0.00 r
+  uart_core_tx_fifo_readable_reg/Q (DFFX2_LVT)            0.09       0.09 f
+  serial_source_valid (out)                               3.23       3.32 f
+  data arrival time                                                  3.32
 
-  clock jtag_tck (rise edge)                            100.00     100.00
-  clock network delay (ideal)                             0.00     100.00
-  clock uncertainty                                      -0.50      99.50
-  output external delay                                 -20.00      79.50
-  data required time                                                79.50
+  clock sys_clk (rise edge)                              10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -0.30       9.70
+  output external delay                                  -2.00       7.70
+  data required time                                                 7.70
   --------------------------------------------------------------------------
-  data required time                                                79.50
-  data arrival time                                                 -3.55
+  data required time                                                 7.70
+  data arrival time                                                 -3.32
   --------------------------------------------------------------------------
-  slack (MET)                                                       75.95
+  slack (MET)                                                        4.38
 
 
 1

@@ -3,44 +3,49 @@
 Report : area
 Design : soc_top
 Version: W-2024.09-SP5-4
-Date   : Fri Nov 27 21:26:25 2026
+Date   : Sat Dec  5 21:06:42 2026
 ****************************************
 
 Library(s) Used:
 
     saed32hvt_tt1p05v25c (File: /tools/pdk/synopsys/saed32/SAED32_EDK/lib/stdcell_hvt/db_nldm/saed32hvt_tt1p05v25c.db)
+    saed32lvt_tt1p05v25c (File: /tools/pdk/synopsys/saed32/SAED32_EDK/lib/stdcell_lvt/db_nldm/saed32lvt_tt1p05v25c.db)
+    saed32rvt_tt1p05v25c (File: /tools/pdk/synopsys/saed32/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db)
     saed32sram_tt1p05v25c (File: /tools/pdk/synopsys/saed32/SAED32_EDK/lib/sram/db_nldm/saed32sram_tt1p05v25c.db)
 
-Number of ports:                          160
-Number of nets:                           433
-Number of cells:                          408
-Number of combinational cells:            205
-Number of sequential cells:               104
+Number of ports:                         1185
+Number of nets:                        236914
+Number of cells:                       233906
+Number of combinational cells:         157968
+Number of sequential cells:             75895
 Number of macros/black boxes:              32
-Number of buf/inv:                         52
-Number of references:                      13
+Number of buf/inv:                      18017
+Number of references:                      76
 
-Combinational area:                436.873540
-Buf/Inv area:                       68.618881
-Noncombinational area:             687.205399
+Combinational area:             384950.901465
+Buf/Inv area:                    28942.427736
+Noncombinational area:          501550.150725
 Macro/Black Box area:          1621365.875000
-Net Interconnect area:            2649.342981
+Net Interconnect area:         1024493.321803
 
-Total cell area:               1622489.953939
-Total area:                    1625139.296920
+Total cell area:               2507866.927190
+Total area:                    3532360.248993
 
 Hierarchical area distribution
 ------------------------------
 
-                                  Global cell area                Local cell area
-                                  ---------------------  --------------------------------- 
-Hierarchical cell                 Absolute      Percent  Combi-    Noncombi-  Black-
-                                  Total         Total    national  national   boxes         Design
---------------------------------  ------------  -------  --------  ---------  ------------  -----------------
-soc_top                           1622489.9539    100.0   36.8509    33.0387        0.0000  soc_top
-u_boot_rom                         811737.1268     50.0  400.0227   654.1667   810682.9375  rom_32k_blackbox
-u_main_sram                        810682.9375     50.0    0.0000     0.0000   810682.9375  sram_32k_blackbox
---------------------------------  ------------  -------  --------  ---------  ------------  -----------------
-Total                                                    436.8735   687.2054  1621365.8750
+                                  Global cell area                  Local cell area
+                                  ---------------------  -------------------------------------- 
+Hierarchical cell                 Absolute      Percent  Combi-       Noncombi-    Black-
+                                  Total         Total    national     national     boxes         Design
+--------------------------------  ------------  -------  -----------  -----------  ------------  -----------------
+soc_top                           2507866.9272    100.0   10264.3679   14200.0423        0.0000  soc_top
+VexRiscv                           858319.5318     34.2   28431.3435   15686.2765        0.0000  VexRiscv
+VexRiscv/IBusCachedPlugin_cache    404955.0911     16.1  169620.7891  235334.3020        0.0000  InstructionCache
+VexRiscv/dataCache_1               409246.8206     16.3  173956.7397  235290.0809        0.0000  DataCache
+u_boot_rom                         812733.3713     32.4    1368.8196     681.6142   810682.9375  rom_32k_blackbox
+u_main_sram                        812349.6139     32.4    1308.8416     357.8348   810682.9375  sram_32k_blackbox
+--------------------------------  ------------  -------  -----------  -----------  ------------  -----------------
+Total                                                    384950.9015  501550.1507  1621365.8750
 
 1
